@@ -60,7 +60,7 @@
       });
   };
 
-  window.addEventListener('dr-santi-language-change', render);
+  window.addEventListener('dr-Dr Santi Dharmaputra, PhD-language-change', render);
   fetch('/api/articles')
     .then(response => response.ok ? response.json() : null)
     .then(payload => {
