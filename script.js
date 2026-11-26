@@ -645,7 +645,8 @@ if (footer) {
         <p class="footer-title">${footerCopy.contactTitle}</p>
         <a href="https://wa.me/6287720666619" target="_blank" rel="noopener"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L0 24l6.5-1.7a11.8 11.8 0 0 0 17.3-10.5c0-3.2-1.2-6.1-3.3-8.3Zm-8.4 18.5a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.9 1 1-3.8-.3-.4a9.8 9.8 0 1 1 8.6 4.8Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.7.1-.2.1-.4 0-.6l-1-2.3c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3c.2.2 2.3 3.6 5.6 5 2.1.9 3 .9 4.1.8.7-.1 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg></span>WhatsApp</a>
         <a href="https://www.instagram.com/drsantistory/" target="_blank" rel="noopener"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.3 0h9.4C20.7 0 24 3.3 24 7.3v9.4c0 4-3.3 7.3-7.3 7.3H7.3C3.3 24 0 20.7 0 16.7V7.3C0 3.3 3.3 0 7.3 0Zm-.3 2.4A4.6 4.6 0 0 0 2.4 7v10A4.6 4.6 0 0 0 7 21.6h10a4.6 4.6 0 0 0 4.6-4.6V7A4.6 4.6 0 0 0 17 2.4H7Zm10.9 1.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM12 5.8A6.2 6.2 0 1 1 12 18.2 6.2 6.2 0 0 1 12 5.8Zm0 2.4a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/></svg></span>Instagram</a>
-        <a href="mailto:drsantistory@gmail.com"><span class="footer-contact-icon" aria-hidden="true">✉</span>drsantistory@gmail.com</a>
+        <a href="mailto:drsantistory@gmail.com"><span class="footer-contact-icon" aria-hidden="true"><svg class="footer-envelope-icon" viewBox="0 0 24 24"><rect x="2.25" y="4.25" width="19.5" height="15.5" rx="2.5"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg></span><span>drsantistory@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/santi-dharmaputra-ba564690/" target="_blank" rel="noopener noreferrer"><span class="footer-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.7H4.99V9.24h2.94v9.46ZM6.46 7.95a1.7 1.7 0 1 1 .02-3.4 1.7 1.7 0 0 1-.02 3.4Zm12.25 10.75h-2.93v-4.6c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.68H9.53V9.24h2.81v1.29h.04c.39-.74 1.35-1.52 2.78-1.52 2.97 0 3.55 1.95 3.55 4.49v5.2Z"/></svg></span><span>LinkedIn</span></a>
       </nav>
     </div>
     <div class="footer-meta section-shell">
@@ -672,7 +673,7 @@ sharedStyles.textContent = `
   .footer-main{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:42px;padding:62px 0 52px}
   .site-header .wordmark{display:block;width:156px;flex:0 0 auto}.site-header .wordmark img{display:block;width:100%;height:auto}.footer-brand{max-width:365px}.site-footer .wordmark{display:block;width:192px}.site-footer .wordmark img{display:block;width:100%;height:auto}
   .footer-brand,.footer-brand p{width:100%;text-align:left!important}.footer-brand p{margin:22px 0 0;color:#c9dbce;font-size:14px;line-height:1.6}.footer-nav{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
-  .footer-title{margin:0 0 6px!important;color:var(--gold);font-size:11px!important;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.footer-nav a{font-size:14px;text-decoration:none}.footer-contact-icon{display:inline-grid;place-items:center;width:18px;margin-right:6px;color:var(--gold);font-size:16px}.footer-nav a:hover,.footer-meta a:hover{color:var(--gold)}
+  .footer-title{margin:0 0 6px!important;color:var(--gold);font-size:11px!important;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.footer-nav a{font-size:14px;text-decoration:none}.footer-nav[aria-label="Contact channels"] a{display:inline-flex;align-items:center;gap:10px;min-height:28px}.footer-contact-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;margin:0;color:var(--gold)}.footer-nav a:hover,.footer-meta a:hover{color:var(--gold)}
   .footer-meta{display:flex;align-items:center;justify-content:flex-start;gap:20px;padding:20px 0 24px;border-top:1px solid rgba(244,240,231,.25)}.footer-meta p{font-size:12px;color:#c9dbce}.footer-meta a{font-size:13px;font-weight:700;text-decoration:none}
   .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:108px}.book-card{display:flex;min-height:540px;flex-direction:column;padding:28px;background:var(--white);border-top:4px solid var(--emerald)}.book-card-featured{background:var(--forest);border-color:var(--gold);color:var(--cream)}.book-card-featured .story-type{color:var(--gold)}.book-card h2{margin:24px 0 10px;font:32px/1.06 var(--serif)}.book-card p:not(.story-type){margin:0;font-size:15px}.book-cover{display:grid;min-height:180px;place-items:center;margin-top:25px;padding:22px;background:#b3977a;color:var(--white);font:26px/1.1 var(--serif);text-align:center}.book-cover-sage{background:#8e9b84}.book-cover-gold{background:var(--gold);color:var(--forest)}.book-note{margin-top:auto;padding-top:28px;color:var(--emerald);font-size:12px;font-weight:700}.book-card-featured .book-note{color:var(--gold)}
   @media(max-width:760px){.site-header{min-height:78px;padding-right:6%;padding-left:6%}.site-header .wordmark{width:125px}.site-footer .wordmark{width:176px}.footer-main{grid-template-columns:1fr;gap:34px;padding:44px 0 36px}.footer-meta{display:block;padding:18px 0 24px}.footer-meta a{display:inline-block;margin-top:11px}.book-grid{grid-template-columns:1fr;padding-bottom:70px}.book-card{min-height:470px}}
@@ -694,8 +695,17 @@ visualStyles.textContent = `
 document.head.appendChild(visualStyles);
 
 const footerIconStyles = document.createElement('style');
-footerIconStyles.textContent = `.footer-contact-icon{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;color:var(--gold);font-size:16px;vertical-align:-3px}.footer-contact-icon svg{width:16px;height:16px;fill:currentColor}`;
+footerIconStyles.textContent = `.footer-contact-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;margin:0;color:var(--gold)}.footer-contact-icon svg{display:block;width:22px;height:22px;flex:none;fill:currentColor}.footer-envelope-icon{fill:none!important;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.footer-envelope-icon rect,.footer-envelope-icon path{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.footer-nav[aria-label="Contact channels"] a{min-height:32px;gap:11px}`;
 document.head.appendChild(footerIconStyles);
+
+const ornamentStyles = document.createElement('style');
+ornamentStyles.textContent = `
+  .hero-visual::after,.hero-line-art,.hero-stamp,.hero-orbit,.thank-you-orbit,.thank-you-note::before,.campaign-proof::after,.campaign-form-section::before,.campaign-intro::before,.campaign-intro::after,.campaign-topics::before,.campaign-topics::after,.campaign-format::before,.campaign-format::after,.campaign-gallery::before,.campaign-gallery::after,.campaign-footer::before,.ecosystem-section::after,.corporate-hero::before,.leadership-at-work-preview .ecosystem-section::after,.program-grid .program-card::after{display:none!important;content:none!important}
+  [class*="orbit"],[class*="circle"],[class*="ring"],[class*="ornament"],[class*="line-art"],[class*="stamp"],[class*="lottie"],[class*="decoration"]{display:none!important}
+  [class*="orbit"]::before,[class*="orbit"]::after,[class*="circle"]::before,[class*="circle"]::after,[class*="ring"]::before,[class*="ring"]::after,[class*="ornament"]::before,[class*="ornament"]::after{display:none!important;content:none!important}
+  .site-footer [class*="circle"],.site-footer [class*="ring"]{display:none!important}
+`;
+document.head.appendChild(ornamentStyles);
 
 const brandStyles = document.createElement('style');
 brandStyles.textContent = `
@@ -989,3 +999,4 @@ if (pageDescriptions[window.location.pathname] && !document.querySelector('meta[
   description.content = pageDescriptions[window.location.pathname];
   document.head.append(description);
 }
+
