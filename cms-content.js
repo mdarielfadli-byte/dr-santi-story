@@ -83,12 +83,12 @@
   window.addEventListener('message', event => {
     if (event.origin !== 'https://cms.drsantistory.com') return;
     const preview = event.data;
-    if (!preview || preview.type !== 'dr-Dr Santi Dharmaputra, PhD-cms-preview' || preview.pageId !== pageId || !Array.isArray(preview.fields)) return;
+    if (!preview || preview.type !== 'dr-santi-cms-preview' || preview.pageId !== pageId || !Array.isArray(preview.fields)) return;
     isStudioPreview = true;
     applyCopy(selectLanguageCopy(preview.fields), preview.seoDescription);
   });
 
-  window.addEventListener('dr-Dr Santi Dharmaputra, PhD-language-change', () => {
+  window.addEventListener('dr-santi-language-change', () => {
     if (!isStudioPreview && publishedFields.length) {
       applyCopy(selectLanguageCopy(publishedFields), publishedSeoDescription);
     }

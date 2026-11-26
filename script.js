@@ -180,19 +180,19 @@ function translatePage(language) {
   document.documentElement.lang = language;
   if (isPage('corporate')) document.title = language === 'id' ? 'Organisasi | Dr Santi’s Story' : 'Corporate | Dr Santi’s Story';
   updateLanguageControl(language);
-  localStorage.setItem('dr-Dr Santi Dharmaputra, PhD-language', language);
+  localStorage.setItem('dr-santi-language', language);
   renderLocalizedPage(language);
   usePublishedPhotos();
   enhancePageMotion();
   enhanceEditorialComposition();
-  window.dispatchEvent(new CustomEvent('dr-Dr Santi Dharmaputra, PhD-language-change'));
+  window.dispatchEvent(new CustomEvent('dr-santi-language-change'));
 }
 
 function usePublishedPhotos() {
   document.querySelectorAll('img[src]').forEach((image) => {
     image.src = image.src
-      .replace('dr-Dr Santi Dharmaputra, PhD-portrait.webp', 'dr-Dr Santi Dharmaputra, PhD-portrait.jpg')
-      .replace('dr-Dr Santi Dharmaputra, PhD-reading.webp', 'dr-Dr Santi Dharmaputra, PhD-reading.jpg');
+      .replace('dr-santi-portrait.webp', 'dr-santi-portrait.jpg')
+      .replace('dr-santi-reading.webp', 'dr-santi-reading.jpg');
   });
   if (isPage('programs-services')) {
     const [primary, secondary] = document.querySelectorAll('.service-entry-photos img');
@@ -442,7 +442,7 @@ function initialiseLottieMotion() {
       loop: true,
       autoplay: true,
       path: container.dataset.lottie,
-      name: `dr-Dr Santi Dharmaputra, PhD-motion-${index}`
+      name: `dr-santi-motion-${index}`
     }));
     window.__drSantiLottieAnimations.forEach(animation => animation.setSpeed(.35));
   };
@@ -562,7 +562,7 @@ function enhanceEditorialComposition() {
   }
 }
 
-const savedLanguage = localStorage.getItem('dr-Dr Santi Dharmaputra, PhD-language') || (isPage('collaborate') ? 'id' : 'en');
+const savedLanguage = localStorage.getItem('dr-santi-language') || (isPage('collaborate') ? 'id' : 'en');
 if (nav) {
   nav.appendChild(languageControl);
 } else if (isPage('collaborate')) {
@@ -933,7 +933,7 @@ document.addEventListener('input', (event) => {
   else phone.value = value;
 });
 
-if (!window.DrSantiCMSStarted && !document.querySelector('script[data-dr-Dr Santi Dharmaputra, PhD-cms]')) {
+if (!window.DrSantiCMSStarted && !document.querySelector('script[data-dr-santi-cms]')) {
   const cmsScript = document.createElement('script');
   cmsScript.src = 'cms-content.js';
   cmsScript.dataset.drSantiCms = 'true';

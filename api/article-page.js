@@ -1,7 +1,9 @@
 const apiVersion = '2025-02-19';
 const siteUrl = 'https://www.drsantistory.com';
 
-const escapeHtml = value => String(value || '').replace(/[&<>'"]/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[character]));
+const cleanCopy = value => String(value || '').replace(/\bDr\.?\s*Santi\s+Dharmaputra,\s*PhD(?:\s+Dharmaputra,\s*PhD)+/gi, 'Dr Santi Dharmaputra, PhD').replace(/\bDr\.\s*Santi\s+Dharmaputra,\s*Ph\.?\s*D\.?\b/gi, 'Dr Santi Dharmaputra, PhD').replace(/\bPHD\b/g, 'PhD');
+
+const escapeHtml = value => cleanCopy(value).replace(/[&<>'"]/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'}[character]));
 const safeHref = value => {
   const href = String(value || '').trim();
   return /^(https?:\/\/|\/)/i.test(href) ? href : '';
@@ -95,7 +97,7 @@ module.exports = async (request, response) => {
     const relatedCards = relatedArticles.map(item => {
       const imageUrl = item.imageUrl || '/assets/dr-santi-reading.webp';
       const summary = item.summary ? `<p>${escapeHtml(item.summary)}</p>` : '';
-      return `<article class="article-card"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy"><div><p class="story-type">${escapeHtml(item.category || (language === 'id' ? 'Artikel' : 'Article'))}</p><h3>${escapeHtml(item.title)}</h3>${summary}<a href="/articles/${encodeURIComponent(item.slug)}">${language === 'id' ? 'Baca selengkapnya' : 'Read more'} <span>→</span></a></div></article>`;
+      return `<article class="article-card"><img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="lazy"><div><p class="story-type">${escapeHtml(item.category || (language === 'id' ? 'Artikel' : 'Article'))}</p><h3>${escapeHtml(item.title)}</h3>${summary}<a href="/articles/${encodeURIComponent(item.slug)}">${language === 'id' ? 'Baca Artikel' : 'Read Article'}</a></div></article>`;
     }).join('');
     const relatedSection = `<section class="related-articles section-shell"><div class="related-articles-heading"><div><p class="eyebrow">${language === 'id' ? 'Bacaan berikutnya' : 'Keep reading'}</p><h2>${language === 'id' ? 'Artikel terkait' : 'Related articles'}</h2></div><a class="text-link" href="/stories-resources#articles">${language === 'id' ? 'Lihat semua artikel' : 'View all articles'} <span>→</span></a></div>${relatedCards ? `<div class="article-card-grid">${relatedCards}</div>` : `<p class="related-articles-empty">${language === 'id' ? 'Artikel terkait lainnya akan hadir di sini.' : 'More related articles will appear here.'}</p>`}</section>`;
     const schema = JSON.stringify({'@context': 'https://schema.org', '@type': 'Article', headline: title, description, mainEntityOfPage: canonical, datePublished: publishedAt, dateModified: article._updatedAt, author: {'@type': 'Person', name: authorName}, publisher: {'@type': 'Organization', name: "Dr Santi's Story"}, image: featuredImage});
