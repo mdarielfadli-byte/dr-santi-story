@@ -70,13 +70,15 @@
       const element = document.querySelector(selector);
       if (element && copy[key]) {
         const icon = key === 'actionLabel' && element.querySelector('span');
-        element.textContent = copy[key];
+        const value = copy[key].replace(/\bPHD\b/g, 'PhD');
+        element.textContent = value;
+        element.classList.toggle('preserve-academic-case', /\bPhD\b/.test(value));
         if (icon) element.append(' ', icon);
       }
     });
     if (seoDescription) {
       const description = document.querySelector('meta[name="description"]');
-      if (description) description.setAttribute('content', seoDescription);
+      if (description) description.setAttribute('content', seoDescription.replace(/\bPHD\b/g, 'PhD'));
     }
   };
 

@@ -1,3 +1,4 @@
+const {mergeWebsiteArticles} = require('../content/website-articles');
 const apiVersion = '2025-02-19';
 
 const articleProjection = `{
@@ -42,14 +43,17 @@ module.exports = async (request, response) => {
 
   const slug = String(request.query.slug || '').replace(/[^a-z0-9-]/gi, '');
   try {
+    const websiteArticles = mergeWebsiteArticles();
     const result = slug
-      ? await querySanity(`*[_type == "article" && !(_id in path("drafts.**")) && slug.current == $slug][0] ${articleProjection}`, {slug})
+      ? websiteArticles.find(article => article.slug === slug) || await querySanity(`*[_type == "article" && !(_id in path("drafts.**")) && slug.current == $slug][0] ${articleProjection}`, {slug})
       : await querySanity(`*[_type == "article" && !(_id in path("drafts.**")) && defined(slug.current)] | order(publishedAt desc, _updatedAt desc) ${articleProjection}`);
+    const articles = slug ? result : mergeWebsiteArticles(result || []);
     const normalize = article => article && Object.fromEntries(Object.entries(article).map(([key, value]) => [key, ['title','category','summary','seoTitle','seoDescription','authorName','imageAlt'].includes(key) && typeof value === 'string' ? cleanCopy(value) : value]));
-    const safeResult = Array.isArray(result) ? result.map(normalize) : normalize(result);
+    const safeResult = Array.isArray(articles) ? articles.map(normalize) : normalize(articles);
     response.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
     return response.status(200).json({article: slug ? safeResult || null : undefined, articles: slug ? undefined : safeResult || []});
   } catch (error) {
+    if (!slug) return response.status(200).json({articles: mergeWebsiteArticles()});
     return response.status(502).json({message: error.message || 'Could not load articles.'});
   }
 };

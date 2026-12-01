@@ -19,7 +19,7 @@
   const formatDate = (value, language) => {
     const date = new Date(value);
     if (!value || Number.isNaN(date.getTime())) return '';
-    return new Intl.DateTimeFormat(language === 'id' ? 'id-ID' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}).format(date);
+    return new Intl.DateTimeFormat(language === 'id' ? 'id-ID' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(date);
   };
 
   let articles = [];
