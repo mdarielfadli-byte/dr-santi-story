@@ -53,7 +53,7 @@
     visible.forEach(article => {
       const image = document.createElement('img');
       image.src = article.imageUrl || '/assets/dr-santi-reading.webp';
-      image.alt = article.imageAlt || article.title || '';
+      image.alt = normalizePersonName(article.imageAlt || article.title);
       image.loading = 'lazy';
 
       const card = document.createElement('article');
@@ -63,21 +63,23 @@
       const details = document.createElement('div');
       const category = document.createElement('p');
       category.className = 'story-type';
-      category.textContent = article.category || (language === 'id' ? 'Artikel' : 'Article');
+      category.textContent = normalizePersonName(article.category) || (language === 'id' ? 'Artikel' : 'Article');
 
       const title = document.createElement(isHomeGrid ? 'h3' : 'h2');
-      title.textContent = article.title || '';
+      title.textContent = normalizePersonName(article.title);
       details.append(category, title);
 
       if (article.summary) {
         const summary = document.createElement('p');
-        summary.textContent = article.summary;
+        summary.className = 'article-card-summary';
+        summary.textContent = normalizePersonName(article.summary);
         details.append(summary);
       }
       const date = formatDate(article.publishedAt, language);
-      if (date && !isHomeGrid) {
-        const published = document.createElement('p');
+      if (date) {
+        const published = document.createElement('time');
         published.className = 'article-card-date';
+        published.dateTime = new Date(article.publishedAt).toISOString().slice(0, 10);
         published.textContent = date;
         details.append(published);
       }

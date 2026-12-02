@@ -22,3 +22,24 @@
 @media(max-width:760px){.article-post-banner{align-items:flex-start;flex-direction:column;gap:22px;margin-top:54px;padding:30px 25px}.article-post-banner h2{font-size:32px}.article-post-banner>div>p:last-child{font-size:15px}}
 
 .article-pagination{display:flex;justify-content:center;align-items:center;gap:8px;padding:0 0 112px}.article-pagination[hidden]{display:none}.article-pagination button{min-width:42px;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--forest);font:600 14px var(--sans);cursor:pointer}.article-pagination button[aria-current=page]{border-color:var(--emerald);background:var(--emerald);color:white}.article-pagination button:disabled{opacity:.45;cursor:default}.article-card-date{margin:0 0 16px;color:#456b60;font-size:14px;line-height:1.4}.article-header .article-author,.article-header .article-date{text-transform:none}@media(max-width:760px){.article-pagination{padding-bottom:70px;gap:5px}.article-pagination button{min-width:38px;min-height:38px;padding:7px 10px}}
+
+.related-articles:has(+ .related-instagram) { padding-bottom: clamp(42px, 6vw, 80px); }
+.related-instagram { padding-bottom: clamp(58px, 8vw, 110px); }
+.related-instagram h2 { margin: 0 0 24px; color: var(--forest); font-size: clamp(30px, 4vw, 48px); line-height: 1.06; letter-spacing: -.04em; }
+.related-instagram-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 30px); }
+.related-instagram-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d9e3d9; border-radius: 20px; background: #fffdfa; }
+.related-instagram-cover { display: grid; place-items: center; height: clamp(215px, 28vw, 350px); background: #e1ece2; }
+.related-instagram-cover img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.related-instagram-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(20px, 3vw, 30px); }
+.related-instagram-account { margin: 0 0 8px; color: #37695b; font-size: 14px; font-weight: 700; }
+.related-instagram-copy h3 { margin: 0 0 20px; color: var(--forest); font-size: clamp(20px, 2.5vw, 28px); line-height: 1.13; }
+.related-instagram-copy .button { gap: 8px; margin-top: auto; min-height: 44px; }
+@media(max-width: 640px) { .related-instagram-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.article-page { --article-reading-width: min(690px, 88%); }
+.article-page .article-body, .article-page .article-feature-image { width: var(--article-reading-width); }
+.article-page .article-feature-image { height: auto; aspect-ratio: 16 / 9; }
+.article-page .article-feature-image img { position: absolute; inset: 0; }
+.related-articles-heading .button { flex-shrink: 0; }
+.related-articles .article-card h3 { margin-bottom: 12px; }
+.related-articles .article-card time.article-card-date { display: block; margin-bottom: 16px; color: #456b60; }

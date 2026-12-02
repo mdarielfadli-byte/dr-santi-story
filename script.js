@@ -53,8 +53,45 @@ if (toggle && nav) {
   });
 }
 
+const normalizePersonName = value => String(value || '').replace(/\b(?:Dr\.?\s+)?Santi\s+Dharmaputra,\s*Ph\.?\s*D\b(?:\s+Dharmaputra,\s*Ph\.?\s*D\b)*/gi, 'Santi Dharmaputra, PhD').replace(/\bPHD\b/g, 'PhD');
+
 const isPage = (name) => location.pathname === `/${name}` || location.pathname.endsWith(`/${name}`) || location.pathname.endsWith(`/${name}.html`);
 document.querySelectorAll('.site-nav a[href="speaking-collaboration.html"]').forEach((navItem) => navItem.remove());
+
+if (nav) {
+  const leadershipMenu = document.createElement('details');
+  leadershipMenu.className = 'nav-leadership';
+  leadershipMenu.innerHTML = `
+    <summary>Leadership</summary>
+    <div class="nav-leadership-links">
+      <a href="/leadership-in-the-home">Leadership in the Home</a>
+      <a href="https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html">Leadership at Work</a>
+    </div>`;
+  leadershipMenu.querySelectorAll('a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href.startsWith('/')) return;
+    const route = href.slice(1);
+    if (location.protocol === 'file:') link.href = route + '.html';
+    if (isPage(route)) {
+      link.setAttribute('aria-current', 'page');
+      leadershipMenu.classList.add('is-current');
+    }
+  });
+  const nextNavItem = [...nav.children].find(link =>
+    link.matches('a[href]') && /(?:^|\/)stories-resources(?:\.html)?$/.test(link.getAttribute('href'))
+  ) || nav.querySelector('.nav-cta');
+  nav.insertBefore(leadershipMenu, nextNavItem || null);
+
+  document.addEventListener('click', event => {
+    if (!leadershipMenu.contains(event.target)) leadershipMenu.open = false;
+  });
+  leadershipMenu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !leadershipMenu.open) return;
+    event.stopPropagation();
+    leadershipMenu.open = false;
+    leadershipMenu.querySelector('summary').focus();
+  });
+}
 
 const homeVideoSection = document.querySelector('.home-video-section');
 const homeVideoTrigger = homeVideoSection?.querySelector('.home-video-trigger');
@@ -78,7 +115,7 @@ if (homeVideoTrigger && homeVideoDialog && homeVideoPlayer) {
     embedUrl.searchParams.set('rel', '0');
     embedUrl.searchParams.set('origin', window.location.origin === 'null' ? 'https://www.drsantistory.com' : window.location.origin);
     player.src = embedUrl.toString();
-    player.title = 'Introducing Dr Santi Dharmaputra, PhD, the story behind Dr Santi’s Story';
+    player.title = 'Introducing Santi Dharmaputra, PhD, the story behind Dr Santi’s Story';
     player.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.allowFullscreen = true;
@@ -93,20 +130,56 @@ if (homeVideoTrigger && homeVideoDialog && homeVideoPlayer) {
 }
 
 const translationPairs = [
-  ['Home', 'Beranda'], ['About', 'Tentang'], ['Programs & Services', 'Program & Layanan'], ['Corporate', 'Organisasi'], ['Stories & Resources', 'Cerita & Referensi'], ['Contact', 'Kontak'], ['Start a conversation', 'Mulai percakapan'], ['Explore programs', 'Jelajahi program'], ['About Dr Santi Dharmaputra, PhD', 'Tentang Dr Santi Dharmaputra, PhD'], ['Articles', 'Artikel'], ['Partnership', 'Kemitraan'], ['Explore partnership', 'Jelajahi kemitraan'], ['Explore Fantasia', 'Jelajahi Fantasia'], ['Explore stories', 'Jelajahi cerita'], ['Coming soon', 'Segera hadir'], ['Reading, leadership & lifelong learning', 'Membaca, kepemimpinan & pembelajaran sepanjang hayat'],
+  ["Santi Dharmaputra, PhD, is a learning and leadership practitioner with experience in education and corporate sectors across Indonesia, Australia, and the Netherlands. Her work has touched on language, law, research, executive search, and leadership development.","Santi Dharmaputra, PhD, adalah praktisi pembelajaran dan kepemimpinan dengan pengalaman di sektor pendidikan dan korporasi di Indonesia, Australia, dan Belanda. Kiprahnya mencakup bahasa, hukum, riset, rekrutmen eksekutif, dan pengembangan kepemimpinan."],
+  ["With a PhD in Sociology and Language from the University of Sydney, she brings curiosity and research into practical conversations about how people learn, grow, and lead.","Dengan gelar PhD di bidang Sosiologi dan Bahasa dari University of Sydney, ia membawa rasa ingin tahu dan riset ke dalam percakapan tentang cara orang belajar, bertumbuh, dan memimpin."],
+  ["Through Dr Santi’s Story, she shares perspectives on learning, reading, and leadership with families, educators, and organisations.","Melalui Dr Santi’s Story, ia berbagi perspektif tentang pembelajaran, membaca, dan kepemimpinan dengan keluarga, pendidik, dan organisasi."],
+  ["Leadership in everyday life", "Kepemimpinan dalam keseharian"],
+  ["Explore how we lead, learn, and support others at home and at work.", "Jelajahi cara kita memimpin, belajar, dan mendukung satu sama lain di rumah maupun di tempat kerja."],
+  ["She works with leaders in institutions and families who aspire to develop their personal and professional potential through seminars, coaching, workshops, and meaningful learning experiences.","Ia bekerja bersama para pemimpin di institusi dan keluarga yang ingin mengembangkan potensi pribadi dan profesional melalui seminar, coaching, lokakarya, dan pengalaman belajar yang bermakna."],
+  ["Lead your team with more confidence.","Pimpin tim dengan lebih percaya diri."],
+  ["Personal coaching to work through challenges and decide what to do next as a leader.","Coaching personal untuk menghadapi tantangan kerja dan menentukan langkah berikutnya sebagai pemimpin."],
+  ["Explore the coaching program","Lihat program coaching"],
+  ['Leadership', 'Kepemimpinan'],
+  ['Speaker, coach & facilitator', 'Pembicara, coach, dan fasilitator'],
+  ['Ways to work together', 'Cara bekerja sama'],
+  ['Each format begins with the people in the room - what they are navigating, what they want to understand, and what they can carry forward.', 'Setiap sesi dimulai dari kebutuhan peserta: apa yang sedang mereka hadapi, apa yang ingin dipahami, dan apa yang bisa mereka praktikkan setelahnya.'],
+  ['Keynote talks', 'Sesi berbicara'],
+  ['Parent workshops', 'Lokakarya orang tua'],
+  ['Learning programs', 'Program pembelajaran'],
+  ['A thoughtful perspective for audiences gathering around learning, leadership, reading, or growth.', 'Sesi untuk audiens yang ingin membahas pembelajaran, kepemimpinan, kebiasaan membaca, atau pengembangan diri.'],
+  ['Practical ways to build reading habits, reflective conversations, and everyday leadership at home.', 'Cara praktis membangun kebiasaan membaca, membuka percakapan, dan melatih kepemimpinan di rumah.'],
+  ['Purposeful sessions for educators and leaders who want to build curiosity into everyday culture.', 'Sesi bagi pendidik dan pemimpin yang ingin menumbuhkan rasa ingin tahu dalam keseharian.'],
+  ['Explore event stories', 'Lihat dokumentasi acara'],
+  ['Explore Leadership in the Home', 'Kenali kepemimpinan di rumah'],
+  ['PhD in Sociology & Language', 'PhD di bidang Sosiologi dan Bahasa'],
+  ['For schools, communities & organisations', 'Untuk sekolah, komunitas, dan organisasi'],
+  ['Dr Santi’s Story brings together parents, educators, and leaders who see how everyday habits—how we talk, read, and care for one another—shape the way we grow and lead, at home and at work.', 'Dr Santi’s Story mengajak orang tua, pendidik, dan para pemimpin melihat bagaimana kebiasaan sehari-hari membentuk cara kita bertumbuh dan memimpin. Semuanya berawal dari cara kita berbicara, membaca, dan saling peduli, baik di rumah maupun di tempat kerja.'],
+  ['Learning and leadership practitioner', 'Praktisi pembelajaran dan kepemimpinan'], ['PhD in Sociology and Language', 'PhD di bidang Sosiologi dan Bahasa'], ['Education & research', 'Pendidikan dan riset'], ['Leadership practice', 'Praktik kepemimpinan'], ['Public conversation', 'Percakapan publik'], ['Language, multilingualism, parents’ leadership at home, and children’s development.', 'Bahasa, multilingualisme, kepemimpinan orang tua di rumah, dan perkembangan anak.'], ['Experience with senior leaders, organizations, talent, and human development.', 'Pengalaman bersama para pemimpin senior dan organisasi dalam pengembangan talenta dan manusia.'], ['Hosted thoughtful conversations with Indonesian public figures and professionals.', 'Memandu percakapan reflektif bersama tokoh publik dan profesional Indonesia.'], ["Latest from Instagram","Terbaru di Instagram"],
+  ["Instagram post from 30 November 2026","Unggahan Instagram 30 November 2026"],
+  ["Reading and literacy at Labschool Kebayoran","Membaca dan literasi di Labschool Kebayoran"],
+  ["Why parenting can feel exhausting","Mengapa menjadi orang tua terasa melelahkan"],
+  ["Instagram post from 19 November 2026","Unggahan Instagram 19 November 2026"],
+  ["The Queen’s Gambit at Cartea Talk","The Queen’s Gambit di Cartea Talk"],
+  ["Cartea’s Reading Corner podcast","Podcast Reading Corner di Cartea"],
+  ["New perspective","Perspektif baru"],
+  ["Explore how parents connect with and support their children through the habits they build together.","Jelajahi cara orang tua mendekatkan diri dan mendukung anak lewat kebiasaan yang dibangun bersama."],
+  ["Explore leadership at home","Jelajahi kepemimpinan di rumah"],
+  ["Explore coaching for navigating change, developing as a leader, and finding your next step at work.","Jelajahi coaching untuk menghadapi perubahan, bertumbuh sebagai pemimpin, dan menentukan langkah berikutnya di tempat kerja."],
+  ["Explore leadership at work","Jelajahi kepemimpinan di tempat kerja"],
+  ['Home', 'Beranda'], ['About', 'Tentang'], ['Programs & Services', 'Program & Layanan'], ['Corporate', 'Organisasi'], ['Stories & Resources', 'Cerita & Referensi'], ['Contact', 'Kontak'], ['Start a conversation', 'Mulai percakapan'], ['Explore programs', 'Jelajahi program'], ['About Santi Dharmaputra, PhD', 'Tentang Santi Dharmaputra, PhD'], ['Articles', 'Artikel'], ['Partnership', 'Kemitraan'], ['Explore partnership', 'Jelajahi kemitraan'], ['Explore Fantasia', 'Jelajahi Fantasia'], ['Explore stories', 'Jelajahi cerita'], ['Coming soon', 'Segera hadir'], ['Reading, leadership & lifelong learning', 'Membaca, kepemimpinan & pembelajaran sepanjang hayat'],
   ['Draft page · placeholder copy', 'Halaman draf · copy sementara'],
-  ['Copy, topics, and session details are examples for review and must be confirmed with Dr Santi Dharmaputra, PhD before publication.', 'Copy, topik, dan detail sesi masih berupa contoh untuk ditinjau dan perlu dikonfirmasi bersama Dr Santi Dharmaputra, PhD sebelum dipublikasikan.'],
+  ['Copy, topics, and session details are examples for review and must be confirmed with Santi Dharmaputra, PhD before publication.', 'Copy, topik, dan detail sesi masih berupa contoh untuk ditinjau dan perlu dikonfirmasi bersama Santi Dharmaputra, PhD sebelum dipublikasikan.'],
   ['Leadership', 'Kepemimpinan'],
   ['Learning', 'Pembelajaran'],
   ['Well-being', 'Well-being'],
   ['Sample themes · to be confirmed', 'Contoh tema · perlu dikonfirmasi'],
   ['For organisations and workplaces', 'Untuk organisasi dan tempat kerja'],
   ['Learning and well-being at work, shaped around your people.', 'Pembelajaran dan well-being di tempat kerja, berangkat dari kebutuhan orang-orang di dalamnya.'],
-  ['This draft page introduces possible conversations for companies and organisations. Topics, formats, and outcomes are placeholders for now and will be confirmed with Dr Santi Dharmaputra, PhD before publication.', 'Halaman draf ini memperkenalkan kemungkinan percakapan untuk perusahaan dan organisasi. Topik, format, dan hasil yang diharapkan masih berupa contoh dan akan dikonfirmasi bersama Dr Santi Dharmaputra, PhD sebelum dipublikasikan.'],
+  ['This draft page introduces possible conversations for companies and organisations. Topics, formats, and outcomes are placeholders for now and will be confirmed with Santi Dharmaputra, PhD before publication.', 'Halaman draf ini memperkenalkan kemungkinan percakapan untuk perusahaan dan organisasi. Topik, format, dan hasil yang diharapkan masih berupa contoh dan akan dikonfirmasi bersama Santi Dharmaputra, PhD sebelum dipublikasikan.'],
   ['Discuss a session', 'Diskusikan sesi'],
   ['Themes to explore', 'Tema yang dapat dibahas'],
   ['Start with the questions your people are already carrying.', 'Mulai dari pertanyaan yang sedang dihadapi tim Anda.'],
-  ['Placeholder themes for a first draft. The final focus should come from the organisation’s needs and Dr Santi Dharmaputra, PhD’s input.', 'Tema ini masih berupa contoh awal. Fokus akhir perlu berangkat dari kebutuhan organisasi dan masukan Dr Santi Dharmaputra, PhD.'],
+  ['Placeholder themes for a first draft. The final focus should come from the organisation’s needs and Santi Dharmaputra, PhD’s input.', 'Tema ini masih berupa contoh awal. Fokus akhir perlu berangkat dari kebutuhan organisasi dan masukan Santi Dharmaputra, PhD.'],
   ['Leadership and learning', 'Kepemimpinan dan pembelajaran'],
   ['Placeholder for conversations about how people learn, make decisions, and lead through change.', 'Contoh isi untuk percakapan tentang cara orang belajar, mengambil keputusan, dan memimpin di tengah perubahan.'],
   ['Workplace well-being', 'Well-being di tempat kerja'],
@@ -132,38 +205,52 @@ const translationPairs = [
   ['Agree the next step together', 'Menyepakati langkah berikutnya bersama'],
   ['Contact Dr Santi’s Story', 'Hubungi Dr Santi’s Story'],
   ["Dr Santi's Story is a thoughtful platform for families, educators, and leaders who believe books can shape how we grow, care, and lead. Through reflective ideas and meaningful conversation, it nurtures a culture of reading that stays close to everyday life.", 'Dr Santi’s Story adalah platform reflektif bagi keluarga, pendidik, dan pemimpin yang percaya bahwa buku dapat membentuk cara kita bertumbuh, merawat, dan memimpin. Melalui gagasan reflektif dan percakapan bermakna, Dr Santi’s Story menumbuhkan budaya membaca yang dekat dengan kehidupan sehari-hari.'], ['Make room for the questions that help us grow.', 'Memberi ruang bagi pertanyaan yang membantu kita bertumbuh.'], ['Ideas that become a shared practice.', 'Gagasan yang menjadi praktik bersama.'], ['Small ideas, held with care.', 'Gagasan kecil, dirawat dengan penuh perhatian.'], ['A thoughtful, trusted voice for people who want perspective they can understand and use.', 'Suara yang hangat dan tepercaya bagi mereka yang mencari perspektif untuk dipahami dan digunakan.'],
-  ['Pilihan bacaan', 'Reading selections'], ['Buku yang menemani pertanyaan-pertanyaan baik.', 'Books that accompany good questions.'], ['Rekomendasi bacaan pilihan dari Dr Santi Dharmaputra, PhD untuk membangun percakapan, rasa ingin tahu, dan kebiasaan membaca yang bertumbuh bersama.', 'Dr Santi Dharmaputra, PhD’s selected reading recommendations for building conversation, curiosity, and a reading habit that grows together.'], ['Pilihan untuk keluarga', 'For families'], ['Buku anak yang dibaca bersama', 'Children’s books to read together'], ['Memulai dari cerita yang dekat', 'Beginning with stories that feel close'], ['Pilih buku yang membuka ruang untuk bercerita, bertanya, dan kembali dibaca bersama.', 'Choose books that make room for telling stories, asking questions, and reading together again.'], ['Rekomendasi lengkap akan segera hadir.', 'Full recommendations are coming soon.'], ['Untuk orang tua', 'For parents'], ['Mendampingi anak bertumbuh', 'Supporting children as they grow'], ['Untuk pendidik', 'For educators'], ['Menghidupkan budaya belajar', 'Bringing learning culture to life'],
+  ['Pilihan bacaan', 'Reading selections'], ['Buku yang menemani pertanyaan-pertanyaan baik.', 'Books that accompany good questions.'], ['Rekomendasi bacaan pilihan dari Santi Dharmaputra, PhD untuk membangun percakapan, rasa ingin tahu, dan kebiasaan membaca yang bertumbuh bersama.', 'Santi Dharmaputra, PhD’s selected reading recommendations for building conversation, curiosity, and a reading habit that grows together.'], ['Pilihan untuk keluarga', 'For families'], ['Buku anak yang dibaca bersama', 'Children’s books to read together'], ['Memulai dari cerita yang dekat', 'Beginning with stories that feel close'], ['Pilih buku yang membuka ruang untuk bercerita, bertanya, dan kembali dibaca bersama.', 'Choose books that make room for telling stories, asking questions, and reading together again.'], ['Rekomendasi lengkap akan segera hadir.', 'Full recommendations are coming soon.'], ['Untuk orang tua', 'For parents'], ['Mendampingi anak bertumbuh', 'Supporting children as they grow'], ['Untuk pendidik', 'For educators'], ['Menghidupkan budaya belajar', 'Bringing learning culture to life'],
   ['A Dr Santi\'s Story gathering', 'Sebuah pertemuan Dr Santi’s Story'], ['A room for imagination, stories, and conversations that help us see more possibilities.', 'Ruang untuk imajinasi, cerita, dan percakapan yang membantu kita melihat lebih banyak kemungkinan.'], ['Fantasia is an upcoming gathering by Dr Santi\'s Story. Its final date, format, venue, and programme will be announced after the event details are confirmed.', 'Fantasia adalah pertemuan mendatang dari Dr Santi’s Story. Tanggal, format, tempat, dan program final akan diumumkan setelah detail acara dikonfirmasi.'], ['Receive the first invitation', 'Dapatkan undangan pertama'], ['What to expect', 'Yang akan hadir'], ['Not just an event. A gentle invitation to stay curious.', 'Bukan sekadar acara. Sebuah undangan lembut untuk tetap ingin tahu.'], ['First to know', 'Jadi yang pertama tahu'], ['Be on the Fantasia invitation list.', 'Masuk ke daftar undangan Fantasia.'], ['Leave your contact and we will share the confirmed event information and registration link.', 'Tinggalkan kontak Anda dan kami akan membagikan informasi acara serta tautan registrasi yang telah dikonfirmasi.'], ['QR lead capture will be added when the registration flow is live.', 'QR lead capture akan ditambahkan saat alur registrasi sudah aktif.'], ['Register your interest online', 'Daftarkan minat Anda secara online'],
   ['A library is more than a collection. It is an everyday invitation.', 'Perpustakaan lebih dari sekadar koleksi. Ia adalah undangan sehari-hari.'], ['Dr Santi\'s Story partners with homes, schools, and workplaces to shape thoughtful reading environments—starting from the people who will use them.', 'Dr Santi’s Story bermitra dengan rumah, sekolah, dan tempat kerja untuk membangun ruang baca yang relevan—dimulai dari orang-orang yang akan menggunakannya.'], ['Home library', 'Perpustakaan rumah'], ['School library', 'Perpustakaan sekolah'], ['Workplace library', 'Perpustakaan tempat kerja'], ['Start a partnership', 'Mulai kemitraan'], ['Tell us about the library you want to bring to life.', 'Ceritakan perpustakaan yang ingin Anda hidupkan.'], ['Partnership formats, scope, and fees are developed after an initial conversation.', 'Format, ruang lingkup, dan biaya kemitraan disusun setelah percakapan awal.'],
-  ['A short introduction', 'Pengantar singkat'], ['The story behind the work.', 'Cerita di balik karya ini.'], ['Meet Dr Santi Dharmaputra, PhD, and hear the story behind Dr Santi’s Story.', 'Kenali Dr Santi Dharmaputra, PhD, dan dengar cerita di balik Dr Santi’s Story.'], ['Watch Dr Santi Dharmaputra, PhD’s introduction', 'Tonton perkenalan Dr Santi Dharmaputra, PhD'], ['Introducing Dr Santi Dharmaputra, PhD', 'Perkenalan Dr Santi Dharmaputra, PhD'], ['Close', 'Tutup'], ['Reading, learning, and leadership begin in everyday life—at home, in schools, and at work.', 'Membaca, belajar, dan kepemimpinan tumbuh dari keseharian—di rumah, sekolah, dan tempat kerja.'], ['Learning belongs in everyday life.', 'Belajar adalah bagian dari keseharian.'], ['Dr Santi Dharmaputra, PhD works across education, research, and human development.', 'Dr Santi Dharmaputra, PhD berkarya di bidang pendidikan, riset, dan pengembangan manusia.'], ['Through reading and conversation, she brings these interests into homes, schools, and workplaces.', 'Melalui membaca dan percakapan, ia membawa minat tersebut ke rumah, sekolah, dan tempat kerja.'], ['Read Dr Santi’s story', 'Kenali kisah Dr Santi Dharmaputra, PhD'], ['Featured work', 'Karya pilihan'], ['Projects and partnerships.', 'Program dan kemitraan.'], ['Stories we have shared in person.', 'Cerita yang kami bagikan bersama.'], ['Scenes from Cartea and Fantasia.', 'Suasana dari Cartea dan Fantasia.'], ['Have a conversation in mind?', 'Ada hal yang ingin dibicarakan?'], ['Tell us who you are bringing together and what you would like to explore.', 'Ceritakan siapa yang ingin Anda kumpulkan dan hal apa yang ingin dibahas.'], ['Contact Dr Santi Dharmaputra, PhD', 'Hubungi Dr Santi Dharmaputra, PhD'], ['Selected perspectives', 'Perspektif pilihan'], ['View all stories', 'Lihat semua cerita'], ['Parents’ leadership & reading', 'Kepemimpinan orang tua & membaca'], ['How reading together can begin at home', 'Bagaimana membaca bersama dapat dimulai di rumah'], ['Read more', 'Baca selengkapnya'], ['Reading ritual', 'Ritual membaca'], ['Fifteen minutes that make room for a story', 'Lima belas menit untuk menikmati cerita'], ['Community', 'Komunitas'], ['What a shared reading room can hold', 'Makna yang tumbuh di ruang baca bersama'],
+  ['A short introduction', 'Pengantar singkat'], ['The story behind the work.', 'Cerita di balik karya ini.'], ['Meet Santi Dharmaputra, PhD, and hear the story behind Dr Santi’s Story.', 'Kenali Santi Dharmaputra, PhD, dan dengar cerita di balik Dr Santi’s Story.'], ['Introducing Santi Dharmaputra, PhD', 'Perkenalan Santi Dharmaputra, PhD'], ['Close', 'Tutup'], ['Reading, learning, and leadership begin in everyday life—at home, in schools, and at work.', 'Membaca, belajar, dan kepemimpinan tumbuh dari keseharian—di rumah, sekolah, dan tempat kerja.'], ['Learning belongs in everyday life.', 'Belajar adalah bagian dari keseharian.'], ['Santi Dharmaputra, PhD works across education, research, and human development.', 'Santi Dharmaputra, PhD berkarya di bidang pendidikan, riset, dan pengembangan manusia.'], ['Through reading and conversation, she brings these interests into homes, schools, and workplaces.', 'Melalui membaca dan percakapan, ia membawa minat tersebut ke rumah, sekolah, dan tempat kerja.'], ['Read Santi’s story', 'Kenali kisah Santi'], ['Featured work', 'Karya pilihan'], ['Projects and partnerships.', 'Program dan kemitraan.'], ['Stories we have shared in person.', 'Cerita yang kami bagikan bersama.'], ['Scenes from Cartea and Fantasia.', 'Suasana dari Cartea dan Fantasia.'], ['Have a conversation in mind?', 'Ada hal yang ingin dibicarakan?'], ['Tell us who you are bringing together and what you would like to explore.', 'Ceritakan siapa yang ingin Anda kumpulkan dan hal apa yang ingin dibahas.'], ['Contact Santi Dharmaputra, PhD', 'Hubungi Santi Dharmaputra, PhD'], ['Selected perspectives', 'Perspektif pilihan'], ['View all stories', 'Lihat semua cerita'], ['Parents’ leadership & reading', 'Kepemimpinan orang tua & membaca'], ['How reading together can begin at home', 'Bagaimana membaca bersama dapat dimulai di rumah'], ['Read more', 'Baca selengkapnya'], ['Reading ritual', 'Ritual membaca'], ['Fifteen minutes that make room for a story', 'Lima belas menit untuk menikmati cerita'], ['Community', 'Komunitas'], ['What a shared reading room can hold', 'Makna yang tumbuh di ruang baca bersama'],
   ['For audiences', 'Untuk audiens'], ['For families & communities', 'Untuk keluarga & komunitas'], ['For educators & leaders', 'Untuk pendidik & pemimpin'], ['Explore speaking', 'Jelajahi sesi berbicara'], ['Explore workshops', 'Jelajahi lokakarya']
 ];
 
 const toIndonesian = new Map(translationPairs);
 const toEnglish = new Map(translationPairs.map(([english, indonesian]) => [indonesian, english]));
 const languageControl = document.createElement('div');
-languageControl.className = 'language-dropdown';
+languageControl.className = 'language-control';
 const languageButton = document.createElement('button');
 languageButton.type = 'button';
 languageButton.className = 'language-switch';
-languageButton.setAttribute('aria-haspopup', 'menu');
-languageButton.setAttribute('aria-expanded', 'false');
-const languageMenu = document.createElement('div');
-languageMenu.className = 'language-menu';
-languageMenu.id = 'language-menu';
-languageMenu.setAttribute('role', 'menu');
-languageMenu.hidden = true;
-languageMenu.innerHTML = '<button type="button" role="menuitemradio" data-language="en"><span class="language-flag" aria-hidden="true">🇬🇧</span><span>English</span></button><button type="button" role="menuitemradio" data-language="id"><span class="language-flag" aria-hidden="true">🇮🇩</span><span>Bahasa Indonesia</span></button>';
-languageControl.append(languageButton, languageMenu);
+languageButton.setAttribute('role', 'switch');
+languageButton.setAttribute('aria-label', 'Bahasa Indonesia');
+languageButton.innerHTML = '<span class="language-flag" data-flag="en" aria-hidden="true"><img src="/assets/flag-us.svg" alt=""></span><span class="language-flag" data-flag="id" aria-hidden="true"><img src="/assets/flag-id.svg" alt=""></span>';
+languageControl.append(languageButton);
 
 function updateLanguageControl(language) {
-  const selected = language === 'id'
-    ? {flag: '🇮🇩', label: 'ID', languageName: 'Bahasa Indonesia'}
-    : {flag: '🇬🇧', label: 'EN', languageName: 'English'};
-  languageButton.innerHTML = `<span class="language-flag" aria-hidden="true">${selected.flag}</span><span>${selected.label}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg>`;
-  languageButton.setAttribute('aria-label', `Language: ${selected.languageName}`);
-  languageMenu.querySelectorAll('[data-language]').forEach((option) => {
-    option.setAttribute('aria-checked', String(option.dataset.language === language));
+  languageButton.setAttribute('aria-checked', String(language === 'id'));
+  languageButton.title = language === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
+}
+
+// Edit this copy and image to update the contact banner across the site.
+const contactBanner = {
+  image: 'assets/home-cta-books.webp',
+  en: {
+    title: 'Have a conversation in mind?',
+    body: 'Tell us who you are bringing together and what you would like to explore.',
+    action: 'Contact Santi Dharmaputra, PhD'
+  },
+  id: {
+    title: 'Ada hal yang ingin dibicarakan?',
+    body: 'Ceritakan siapa yang ingin Anda kumpulkan dan hal apa yang ingin dibahas.',
+    action: 'Hubungi Santi Dharmaputra, PhD'
+  }
+};
+
+function renderContactBanners(language) {
+  const {title, body, action} = contactBanner[language] || contactBanner.en;
+  const fromFile = location.protocol === 'file:';
+  const contact = fromFile ? 'contact.html' : '/contact';
+  const image = (fromFile ? '' : '/') + contactBanner.image;
+  document.querySelectorAll('[data-contact-banner]').forEach(banner => {
+    banner.innerHTML = `<div class="site-cta-copy"><h2>${title}</h2><p>${body}</p><a class="button button-cream" href="${contact}">${action}</a></div><img class="site-cta-art site-cta-art--cutout" src="${image}" alt="" loading="lazy" decoding="async">`;
   });
 }
 
@@ -182,6 +269,7 @@ function translatePage(language) {
   updateLanguageControl(language);
   localStorage.setItem('dr-santi-language', language);
   renderLocalizedPage(language);
+  renderContactBanners(language);
   usePublishedPhotos();
   enhancePageMotion();
   enhanceEditorialComposition();
@@ -209,7 +297,7 @@ function renderLocalizedPage(language) {
       ? { eyebrow: 'Fantasia · 12 September 2026', title: 'Ruang kecil untuk cerita, imajinasi, dan rasa ingin tahu.', intro: 'Fantasia adalah pertemuan hangat dari Dr Santi’s Story—untuk keluarga dan komunitas yang ingin kembali dekat dengan buku, percakapan, dan kemungkinan-kemungkinan kecil yang tumbuh dari sana.', detail: 'Detail waktu, lokasi, dan susunan acara akan dibagikan melalui undangan.', cta: 'Ambil 7 Days Reading Ritual', note: 'Bawa pulang sebuah ritual kecil untuk diteruskan di rumah.', cards: [['01', 'Cerita untuk dimasuki', 'Buku, suara, dan gagasan yang membuka jalan baru menuju pertanyaan yang akrab.'], ['02', 'Percakapan untuk dibawa pulang', 'Pertukaran yang hangat, reflektif, dan dekat dengan kehidupan sehari-hari.'], ['03', 'Ritual untuk diteruskan', 'Langkah kecil agar membaca dan rasa ingin tahu tetap hidup setelah pertemuan.']], invitation: 'Mulai dari tujuh hari yang sederhana.', invitationText: 'Unduh panduan membaca bersama anak di rumah, lalu nantikan kabar berikutnya dari Dr Santi’s Story.', link: 'Dapatkan panduan' }
       : { eyebrow: 'Fantasia · 12 September 2026', title: 'A small room for stories, imagination, and curiosity.', intro: 'Fantasia is a warm gathering by Dr Santi’s Story for families and communities who want to return to books, conversation, and the small possibilities that grow from them.', detail: 'The time, venue, and programme will be shared through the invitation.', cta: 'Get the 7 Days Reading Ritual', note: 'Take home one small ritual to continue at home.', cards: [['01', 'Stories to enter', 'Books, voices, and ideas that open a new way into a familiar question.'], ['02', 'Conversations to carry', 'Warm, reflective exchanges that stay close to everyday life.'], ['03', 'Rituals to continue', 'Small steps that keep reading and curiosity alive after the gathering.']], invitation: 'Begin with seven simple days.', invitationText: 'Download a guide for reading together at home, then look out for the next update from Dr Santi’s Story.', link: 'Get the guide' };
     document.title = `Fantasia | Dr Santi’s Story`;
-    main.innerHTML = `<section class="fantasia-warm-hero"><div class="section-shell fantasia-warm-layout"><div class="fantasia-warm-copy"><p class="eyebrow light">${copy.eyebrow}</p><h1>Fantasia</h1><p class="fantasia-warm-title">${copy.title}</p><p class="lead">${copy.intro}</p><p class="fantasia-event-note">${copy.detail}</p><a class="button button-cream" href="fantasia/reading-ritual.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="fantasia-warm-photo"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-reading.webp" alt="${language === 'id' ? 'Dr Santi Dharmaputra, PhD bersama buku pilihannya' : 'Dr Santi Dharmaputra, PhD with one of her book choices'}"><figcaption>${copy.note}</figcaption></figure></div></section><section class="section-shell fantasia-gathering"><p class="eyebrow">${language === 'id' ? 'Yang akan tinggal lebih lama' : 'What stays with you'}</p><h2>${copy.note}</h2><div class="fantasia-gathering-grid">${copy.cards.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="fantasia-ritual-invite"><div class="section-shell"><div><p class="eyebrow light">7 Days Reading Ritual</p><h2>${copy.invitation}</h2></div><div><p>${copy.invitationText}</p><a class="button button-cream" href="fantasia/reading-ritual.html">${copy.link} <span aria-hidden="true">→</span></a></div></div></section>`;
+    main.innerHTML = `<section class="fantasia-warm-hero"><div class="section-shell fantasia-warm-layout"><div class="fantasia-warm-copy"><p class="eyebrow light">${copy.eyebrow}</p><h1>Fantasia</h1><p class="fantasia-warm-title">${copy.title}</p><p class="lead">${copy.intro}</p><p class="fantasia-event-note">${copy.detail}</p><a class="button button-cream" href="fantasia/reading-ritual.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="fantasia-warm-photo"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-reading.webp" alt="${language === 'id' ? 'Santi Dharmaputra, PhD bersama buku pilihannya' : 'Santi Dharmaputra, PhD with one of her book choices'}"><figcaption>${copy.note}</figcaption></figure></div></section><section class="section-shell fantasia-gathering"><p class="eyebrow">${language === 'id' ? 'Yang akan tinggal lebih lama' : 'What stays with you'}</p><h2>${copy.note}</h2><div class="fantasia-gathering-grid">${copy.cards.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="fantasia-ritual-invite"><div class="section-shell"><div><p class="eyebrow light">7 Days Reading Ritual</p><h2>${copy.invitation}</h2></div><div><p>${copy.invitationText}</p><a class="button button-cream" href="fantasia/reading-ritual.html">${copy.link} <span aria-hidden="true">→</span></a></div></div></section>`;
     main.querySelector('.fantasia-ritual-invite')?.remove();
     const heroButton = main.querySelector('.fantasia-warm-copy .button');
     heroButton.href = 'fantasia-event.html';
@@ -256,7 +344,7 @@ function renderLocalizedPage(language) {
           intro: 'Sebuah sesi berbagi yang hangat dan intim tentang budaya membaca lintas generasi—bersama sekitar 50 peserta yang hadir untuk menyimak, bertanya, dan berbagi pengalaman.',
           back: 'Kembali ke Stories & Resources',
           storyTitle: 'Sebuah ruang untuk membaca, bertanya, dan terhubung.',
-          storyOne: 'Dalam percakapan ini, Dr Santi Dharmaputra, PhD membagikan wawasan dan pengalamannya tentang peran membaca dalam membentuk budaya, pemahaman, dan koneksi antar-generasi.',
+          storyOne: 'Dalam percakapan ini, Santi Dharmaputra, PhD membagikan wawasan dan pengalamannya tentang peran membaca dalam membentuk budaya, pemahaman, dan koneksi antar-generasi.',
           storyTwo: 'Yang membuat pertemuan ini berkesan bukan hanya topiknya, tetapi juga rasa ingin tahu dan kontribusi setiap peserta di dalam ruangan.',
           galleryEyebrow: 'Potret dari pertemuan',
           galleryTitle: 'Momen yang kami bawa pulang.',
@@ -276,7 +364,7 @@ function renderLocalizedPage(language) {
           intro: 'A warm, intimate sharing session on reading culture across generations—with around 50 people who came to listen, question, and share their experiences.',
           back: 'Back to Stories & Resources',
           storyTitle: 'A room to read, question, and connect.',
-          storyOne: 'In this conversation, Dr Santi Dharmaputra, PhD shared insights and experiences on the role of reading in shaping culture, understanding, and connection across generations.',
+          storyOne: 'In this conversation, Santi Dharmaputra, PhD shared insights and experiences on the role of reading in shaping culture, understanding, and connection across generations.',
           storyTwo: 'What made the gathering memorable was not only the subject, but the curiosity and contributions that each person brought into the room.',
           galleryEyebrow: 'From the gathering',
           galleryTitle: 'Moments we carried home.',
@@ -320,7 +408,7 @@ function renderLocalizedPage(language) {
       archive.className = 'section-shell event-archive';
       grid.insertAdjacentElement('afterend', archive);
     }
-    archive.innerHTML = `<div class="event-archive-heading"><div><p class="eyebrow">${copy.eyebrow}</p><h2>${copy.title}</h2></div><p>${copy.intro}</p></div><div class="event-archive-grid"><article><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/cartea/cartea-hero.webp" alt="${language === 'id' ? 'Dokumentasi acara Cartea' : 'Cartea event documentation'}"><div><p>${copy.eventOneMeta}</p><h3>${copy.eventOne}</h3><a class="text-link" href="/stories-resources/cartea">${copy.action} <span>→</span></a></div></article><article><img src="/assets/fantasia/fantasia-session-hero.png" alt="${language === 'id' ? 'Dokumentasi sesi Fantasia bersama Dr Santi Dharmaputra, PhD' : 'Fantasia session with Dr Santi Dharmaputra, PhD'}"><div><p>${copy.eventTwoMeta}</p><h3>${copy.eventTwo}</h3><a class="text-link" href="/fantasia-event">${copy.fantasiaAction} <span>→</span></a></div></article></div>`;
+    archive.innerHTML = `<div class="event-archive-heading"><div><p class="eyebrow">${copy.eyebrow}</p><h2>${copy.title}</h2></div><p>${copy.intro}</p></div><div class="event-archive-grid"><article><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/cartea/cartea-hero.webp" alt="${language === 'id' ? 'Dokumentasi acara Cartea' : 'Cartea event documentation'}"><div><p>${copy.eventOneMeta}</p><h3>${copy.eventOne}</h3><a class="text-link" href="/stories-resources/cartea">${copy.action} <span>→</span></a></div></article><article><img src="/assets/fantasia/fantasia-session-hero.png" alt="${language === 'id' ? 'Dokumentasi sesi Fantasia bersama Santi Dharmaputra, PhD' : 'Fantasia session with Santi Dharmaputra, PhD'}"><div><p>${copy.eventTwoMeta}</p><h3>${copy.eventTwo}</h3><a class="text-link" href="/fantasia-event">${copy.fantasiaAction} <span>→</span></a></div></article></div>`;
     return;
   }
   if (isPage('collaborate')) {
@@ -350,7 +438,7 @@ function renderLocalizedPage(language) {
           closeText: 'Let’s begin with what is real and needed.'
         };
     document.title = language === 'id' ? 'Kolaborasi | Dr Santi’s Story' : 'Collaborate | Dr Santi’s Story';
-    main.innerHTML = `<section class="collaborate-hero"><div class="section-shell collaborate-hero-inner"><div><p class="eyebrow light">${copy.eyebrow}</p><h1>${copy.title}</h1><p class="lead">${copy.intro}</p><a class="button button-cream" href="contact.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="collaborate-hero-photo"><img src="/assets/dr-santi-portrait.webp" alt="${language === 'id' ? 'Dr Santi Dharmaputra, PhD di ruang bacanya' : 'Dr Santi Dharmaputra, PhD in her reading space'}"></figure></div></section><section class="section-shell collaborate-audiences"><p class="eyebrow">${language === 'id' ? 'Ruang yang bisa kita bangun bersama' : 'Spaces we can build together'}</p><h2>${copy.focus}</h2><div class="collaborate-audience-grid">${copy.audiences.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="collaborate-invitation"><div class="section-shell"><div><p class="eyebrow light">${language === 'id' ? 'Mulai dari yang penting' : 'Start with what matters'}</p><h2>${copy.close}</h2></div><div><p>${copy.focusText}</p><a class="button button-cream" href="contact.html">${copy.cta} <span aria-hidden="true">→</span></a></div></div></section>`;
+    main.innerHTML = `<section class="collaborate-hero"><div class="section-shell collaborate-hero-inner"><div><p class="eyebrow light">${copy.eyebrow}</p><h1>${copy.title}</h1><p class="lead">${copy.intro}</p><a class="button button-cream" href="contact.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="collaborate-hero-photo"><img src="/assets/dr-santi-portrait.webp" alt="${language === 'id' ? 'Santi Dharmaputra, PhD di ruang bacanya' : 'Santi Dharmaputra, PhD in her reading space'}"></figure></div></section><section class="section-shell collaborate-audiences"><p class="eyebrow">${language === 'id' ? 'Ruang yang bisa kita bangun bersama' : 'Spaces we can build together'}</p><h2>${copy.focus}</h2><div class="collaborate-audience-grid">${copy.audiences.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="collaborate-invitation"><div class="section-shell site-cta-banner" data-contact-banner></div></section>`;
     return;
   }
   if (!isPage('programs-services')) return;
@@ -398,16 +486,22 @@ function renderLocalizedPage(language) {
         cta: 'Start a conversation'
       };
   document.title = language === 'id' ? 'Program & Layanan | Dr Santi’s Story' : 'Programs & Services | Dr Santi’s Story';
+
+  const processIcons = [
+    '<path d="M5 16a7 7 0 1 1 14 0M5 15H4a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h2v-5m13 0h1a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2v-5"/>',
+    '<path d="M5 5v14M12 5v14M19 5v14"/><circle cx="5" cy="10" r="2" fill="var(--process-icon-bg)"/><circle cx="12" cy="15" r="2" fill="var(--process-icon-bg)"/><circle cx="19" cy="9" r="2" fill="var(--process-icon-bg)"/>',
+    '<path d="M4 18 10 12l4 4 6-8m-6 0h6v6"/>'
+  ];
   const photoAlt = language === 'id'
-    ? ['Potret Dr Santi Dharmaputra, PhD di ruang baca', 'Dr Santi Dharmaputra, PhD menikmati waktu membaca']
-    : ['Portrait of Dr Santi Dharmaputra, PhD in a reading space', 'Dr Santi Dharmaputra, PhD enjoying a moment of reading'];
+    ? ['Potret Santi Dharmaputra, PhD di ruang baca', 'Santi Dharmaputra, PhD menikmati waktu membaca']
+    : ['Portrait of Santi Dharmaputra, PhD in a reading space', 'Santi Dharmaputra, PhD enjoying a moment of reading'];
   const detailLabel = language === 'id' ? 'Lihat detail' : 'View details';
   const includedLabel = language === 'id' ? 'Di dalam sesi' : 'What the session can include';
   const forLabel = language === 'id' ? 'Cocok untuk' : 'A good fit for';
   const modalTitle = language === 'id' ? 'Detail layanan' : 'Service details';
   const closeLabel = language === 'id' ? 'Tutup detail' : 'Close details';
   document.querySelector('.service-detail-modal')?.remove();
-  main.innerHTML = `<section class="service-entry-hero section-shell"><div class="service-entry-copy"><p class="eyebrow">${copy.eyebrow}</p><h1>${copy.title}</h1><p class="lead">${copy.intro}</p><p class="service-entry-note">${copy.note}</p></div><div class="service-entry-photos" aria-label="${language === 'id' ? 'Foto Dr Santi Dharmaputra, PhD' : 'Photos of Dr Santi Dharmaputra, PhD'}"><div class="service-entry-lottie lottie-motion" data-lottie="assets/lottie/reading-orbit.json" aria-hidden="true"></div><figure class="service-photo service-photo-primary"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-portrait.webp" alt="${photoAlt[0]}"></figure><figure class="service-photo service-photo-secondary"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-reading.webp" alt="${photoAlt[1]}"></figure></div></section><section class="service-entry-section section-shell"><div class="section-heading"><div><p class="eyebrow">Ways to begin</p><h2>${copy.section}</h2></div><div class="service-section-lottie lottie-motion" data-lottie="assets/lottie/reading-orbit.json" aria-hidden="true"></div></div><div class="service-entry-grid">${copy.services.map(([number, name, description], index) => `<article><button class="service-detail-trigger" type="button" data-service-index="${index}" aria-haspopup="dialog"><span class="service-type">${copy.serviceTypes[index]}</span><h3>${name}</h3><p>${description}</p><small>${detailLabel}</small></button></article>`).join('')}</div></section><section class="service-entry-process"><div class="section-shell"><p class="eyebrow light">A considered process</p><h2>${copy.process}</h2><div class="process-grid">${copy.steps.map(([number, name, description]) => `<div><span>${number}</span><h3>${name}</h3><p>${description}</p></div>`).join('')}</div></div></section><section class="section-shell service-entry-cta"><div><p class="eyebrow">Keep this page close</p><h2>${copy.future}</h2></div><div><p>${copy.futureText}</p><a class="button button-primary" href="contact.html">${copy.cta}</a></div></section>`;
+  main.innerHTML = `<section class="service-entry-hero section-shell"><div class="service-entry-copy"><p class="eyebrow">${copy.eyebrow}</p><h1>${copy.title}</h1><p class="lead">${copy.intro}</p><p class="service-entry-note">${copy.note}</p></div><div class="service-entry-photos" aria-label="${language === 'id' ? 'Foto Santi Dharmaputra, PhD' : 'Photos of Santi Dharmaputra, PhD'}"><div class="service-entry-lottie lottie-motion" data-lottie="assets/lottie/reading-orbit.json" aria-hidden="true"></div><figure class="service-photo service-photo-primary"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-portrait.webp" alt="${photoAlt[0]}"></figure><figure class="service-photo service-photo-secondary"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-reading.webp" alt="${photoAlt[1]}"></figure></div></section><section class="service-entry-section section-shell"><div class="section-heading"><div><p class="eyebrow">Ways to begin</p><h2>${copy.section}</h2></div><div class="service-section-lottie lottie-motion" data-lottie="assets/lottie/reading-orbit.json" aria-hidden="true"></div></div><div class="service-entry-grid">${copy.services.map(([number, name, description], index) => `<article><button class="service-detail-trigger" type="button" data-service-index="${index}" aria-haspopup="dialog"><span class="service-type">${copy.serviceTypes[index]}</span><h3>${name}</h3><p>${description}</p><small>${detailLabel}</small></button></article>`).join('')}</div></section><section class="service-entry-process"><div class="section-shell"><p class="eyebrow light">${language === 'id' ? 'Cara kami bekerja' : 'How we work'}</p><h2>${copy.process}</h2><div class="process-grid">${copy.steps.map(([, name, description], index) => `<div class="process-step"><span class="process-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${processIcons[index]}</svg></span><h3>${name}</h3><p>${description}</p></div>`).join('')}</div></div></section><section class="section-shell service-entry-cta site-cta-banner" data-contact-banner></section>`;
   const detailDialog = document.createElement('dialog');
   detailDialog.className = 'service-detail-modal';
   detailDialog.innerHTML = `<div class="service-detail-modal-panel"><div class="service-detail-modal-top"><p>${modalTitle}</p><button type="button" aria-label="${closeLabel}">×</button></div><div class="service-detail-modal-content"></div></div>`;
@@ -472,7 +566,7 @@ function enhancePageMotion() {
   const targets = isPage('programs-services') ? []
     : isPage('about') ? ['.inner-hero', '.credentials']
     : isPage('contact') ? ['.contact-hero', '.form-section']
-    : isPage('stories-resources') ? ['.page-banner', '.leadership-resource-link']
+    : isPage('stories-resources') ? ['.page-banner']
     : isPage('articles') ? ['.article-listing-header', '.article-card-grid']
     : isPage('fantasia-event') ? ['.fantasia-documentation-hero', '.fantasia-event-themes']
     : isPage('partnership') ? ['.page-banner', '.partnership-process']
@@ -562,7 +656,10 @@ function enhanceEditorialComposition() {
   }
 }
 
-const savedLanguage = localStorage.getItem('dr-santi-language') || (isPage('collaborate') ? 'id' : 'en');
+const articleLanguage = document.body.dataset.articleLanguage;
+const requestedLanguage = new URLSearchParams(location.search).get('lang');
+const savedLanguage = articleLanguage || (['en', 'id'].includes(requestedLanguage) ? requestedLanguage : null)
+  || localStorage.getItem('dr-santi-language') || (isPage('collaborate') ? 'id' : 'en');
 if (nav) {
   nav.appendChild(languageControl);
 } else if (isPage('collaborate')) {
@@ -570,31 +667,20 @@ if (nav) {
   document.body.appendChild(languageControl);
 }
 translatePage(savedLanguage);
-languageButton.setAttribute('aria-controls', languageMenu.id);
 languageButton.addEventListener('click', () => {
-  const isOpen = languageButton.getAttribute('aria-expanded') === 'true';
-  languageButton.setAttribute('aria-expanded', String(!isOpen));
-  languageMenu.hidden = isOpen;
-});
-languageMenu.addEventListener('click', (event) => {
-  const option = event.target.closest('[data-language]');
-  if (!option) return;
-  translatePage(option.dataset.language);
-  languageMenu.hidden = true;
-  languageButton.setAttribute('aria-expanded', 'false');
-  languageButton.focus();
-});
-document.addEventListener('click', (event) => {
-  if (!languageControl.contains(event.target)) {
-    languageMenu.hidden = true;
-    languageButton.setAttribute('aria-expanded', 'false');
+  const nextLanguage = languageButton.getAttribute('aria-checked') === 'true' ? 'en' : 'id';
+  const translatedSlug = document.body.dataset.translatedSlug;
+  if (articleLanguage && translatedSlug) {
+    localStorage.setItem('dr-santi-language', nextLanguage);
+    location.assign('/articles/' + encodeURIComponent(translatedSlug));
+    return;
   }
-});
-languageButton.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    languageMenu.hidden = true;
-    languageButton.setAttribute('aria-expanded', 'false');
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.set('lang', nextLanguage);
+    history.replaceState(null, '', url);
   }
+  translatePage(nextLanguage);
 });
 
 document.querySelectorAll('.site-header .wordmark').forEach((brand) => {
@@ -611,13 +697,13 @@ if (footer) {
   const footerCopy = document.documentElement.lang === 'id'
     ? {
         descriptor: 'Membaca, kepemimpinan, dan pembelajaran sepanjang hayat—untuk keluarga, pendidik, dan komunitas yang ingin terus bertumbuh.',
-        explore: 'Jelajahi', about: 'Tentang Dr Santi Dharmaputra, PhD', programs: 'Program & Layanan', partnership: 'Kemitraan',
+        explore: 'Jelajahi', about: 'Tentang Santi Dharmaputra, PhD', programs: 'Program & Layanan', partnership: 'Kemitraan',
         connect: 'Terhubung', stories: 'Cerita & Referensi', articles: 'Artikel', collaborate: 'Kolaborasi', contact: 'Kontak',
         contactTitle: 'Kontak', copyright: '© 2026 Dr Santi’s Story. Hak cipta dilindungi.'
       }
     : {
         descriptor: 'Reading, leadership & lifelong learning—for families, educators, and communities that want to keep growing.',
-        explore: 'Explore', about: 'About Dr Santi Dharmaputra, PhD', programs: 'Programs & Services', partnership: 'Partnership',
+        explore: 'Explore', about: 'About Santi Dharmaputra, PhD', programs: 'Programs & Services', partnership: 'Partnership',
         connect: 'Connect', stories: 'Stories & Resources', articles: 'Articles', collaborate: 'Collaborate', contact: 'Contact',
         contactTitle: 'Contact', copyright: '© 2026 Dr Santi’s Story. All rights reserved.'
       };
@@ -724,8 +810,15 @@ document.head.appendChild(storiesResourcesStyles);
 
 const languageStyles = document.createElement('style');
 languageStyles.textContent = `
-  .site-header>.site-nav{margin-left:auto}.language-dropdown{position:relative;flex:0 0 auto}.language-switch{display:inline-flex;align-items:center;gap:7px;min-height:38px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.28);color:var(--forest);padding:7px 10px;font:700 11px var(--sans);letter-spacing:.06em;cursor:pointer;transition:background .2s ease,border-color .2s ease}.language-switch:hover,.language-switch[aria-expanded=true]{border-color:var(--emerald);background:var(--white)}.language-switch svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5}.language-flag{display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1}.language-menu{position:absolute;top:calc(100% + 9px);right:0;z-index:20;min-width:190px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--cream);box-shadow:0 14px 36px rgba(18,52,43,.14)}.language-menu[hidden]{display:none}.language-menu button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:9px;background:transparent;color:var(--forest);padding:10px 11px;text-align:left;font:600 13px var(--sans);cursor:pointer}.language-menu button:hover,.language-menu button[aria-checked=true]{background:#e2e9e1}.language-menu button[aria-checked=true]:after{content:'✓';margin-left:auto;color:var(--emerald);font-weight:700}
-  .landing-language-switch{position:fixed;top:22px;right:6%;z-index:4}.landing-language-switch .language-switch{border-color:rgba(244,240,231,.55);color:var(--cream);background:rgba(18,52,43,.25)}.landing-language-switch .language-switch:hover,.landing-language-switch .language-switch[aria-expanded=true]{background:var(--cream);color:var(--forest)}
+  .site-header>.site-nav{margin-left:auto}
+  .language-control{display:flex;flex:0 0 auto}
+  .language-switch{display:inline-grid;grid-template-columns:repeat(2,1fr);gap:3px;align-items:center;min-height:40px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#e6eae1;cursor:pointer}
+  .language-switch:hover{border-color:var(--emerald)}
+  .language-switch:focus-visible{outline:2px solid var(--emerald);outline-offset:3px}
+  .language-switch .language-flag{display:grid;place-items:center;width:33px;height:28px;border-radius:999px;opacity:.65;transition:background .18s ease,opacity .18s ease}
+  .language-switch .language-flag img{display:block;width:23px;height:15px;object-fit:fill;border-radius:3px;border:1px solid rgba(23,61,53,.18)}
+  .language-switch[aria-checked=false] [data-flag=en],.language-switch[aria-checked=true] [data-flag=id]{background:#fffdfa;box-shadow:0 1px 4px rgba(23,61,53,.23);opacity:1}
+  .landing-language-switch{position:fixed;top:22px;right:6%;z-index:4}.landing-language-switch .language-switch{border-color:rgba(244,240,231,.55);color:var(--cream);background:rgba(18,52,43,.25)}.landing-language-switch .language-switch:hover{background:var(--cream);color:var(--forest)}
   @media(max-width:760px){.site-header>.site-nav{margin-left:0}.site-nav .language-dropdown{margin:10px 0 0;align-self:flex-start}.site-header{gap:10px}.nav-toggle{order:3}.site-nav{top:78px}.language-menu{right:auto;left:0}}
 `;
 document.head.appendChild(languageStyles);
@@ -756,8 +849,8 @@ editorialCompositionStyles.textContent = `
   [data-visual-page="about"] .inner-hero>div{min-width:0}
   [data-visual-page="about"] .inner-hero .portrait-placeholder{width:100%;max-width:100%;min-width:0;min-height:0}
   .editorial-hero .eyebrow{display:flex;align-items:center;gap:10px}.editorial-hero .eyebrow:after{width:42px;height:1px;background:var(--gold);content:''}.editorial-feature{position:relative}.editorial-feature:before{display:block;width:clamp(54px,9vw,126px);height:4px;margin-bottom:30px;background:var(--gold);content:''}.editorial-card{transform-origin:center bottom;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,filter .35s ease}.editorial-card:hover{z-index:2;transform:translateY(-8px) rotate(-.35deg);box-shadow:0 20px 36px rgba(23,61,53,.14);filter:saturate(1.04)}.site-reveal{opacity:0;transform:translateY(20px);transition:opacity .68s cubic-bezier(.2,.65,.25,1) var(--reveal-delay,0ms),transform .68s cubic-bezier(.2,.65,.25,1) var(--reveal-delay,0ms)}.site-reveal.is-visible{opacity:1;transform:none}.editorial-hero figure.site-reveal{transform:translateX(20px) rotate(1.5deg)}.editorial-hero figure.site-reveal.is-visible{transform:none}
-  [data-visual-page="about"] .inner-hero{padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(62px,8vw,112px)}[data-visual-page="about"] .inner-hero .portrait-placeholder{box-shadow:18px 19px 0 var(--gold)}[data-visual-page="about"] .credentials{gap:18px;padding-top:15px}[data-visual-page="about"] .credentials>div{border-top-width:5px}
-  [data-visual-page="stories"] .page-banner,[data-visual-page="articles"] .article-listing-header,[data-visual-page="partnership"] .page-banner{padding-top:clamp(74px,9vw,132px);padding-bottom:clamp(66px,8vw,108px)}[data-visual-page="stories"] .resource-grid article,[data-visual-page="articles"] .article-card,[data-visual-page="partnership"] .partnership-grid article{overflow:hidden;border-top-width:4px}[data-visual-page="stories"] .resource-grid article img,[data-visual-page="articles"] .article-card img{transition:transform .55s ease}[data-visual-page="stories"] .resource-grid article:hover img,[data-visual-page="articles"] .article-card:hover img{transform:scale(1.045)}
+  [data-visual-page="about"] .inner-hero:not(.about-hero){padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(62px,8vw,112px)}[data-visual-page="about"] .inner-hero .portrait-placeholder{box-shadow:18px 19px 0 var(--gold)}[data-visual-page="about"] .credentials{gap:18px;padding-top:15px}[data-visual-page="about"] .credentials>div{border-top-width:5px}
+  [data-visual-page="stories"] .page-banner:not(.stories-hero),[data-visual-page="articles"] .article-listing-header,[data-visual-page="partnership"] .page-banner{padding-top:clamp(74px,9vw,132px);padding-bottom:clamp(66px,8vw,108px)}[data-visual-page="stories"] .resource-grid article,[data-visual-page="articles"] .article-card,[data-visual-page="partnership"] .partnership-grid article{overflow:hidden;border-top-width:4px}[data-visual-page="stories"] .resource-grid article img,[data-visual-page="articles"] .article-card img{transition:transform .55s ease}[data-visual-page="stories"] .resource-grid article:hover img,[data-visual-page="articles"] .article-card:hover img{transform:scale(1.045)}
   [data-visual-page="contact"] .contact-hero{padding-top:clamp(74px,9vw,132px);padding-bottom:clamp(60px,7vw,96px)}[data-visual-page="contact"] .form-section{margin-top:22px}[data-visual-page="contact"] .inquiry-form label{transition:transform .25s ease}[data-visual-page="contact"] .inquiry-form label:focus-within{transform:translateX(6px)}
   [data-visual-page="fantasia-event"] .fantasia-documentation-hero,[data-visual-page="leadership"] .leadership-hero,[data-visual-page="speaking"] .landing-hero{overflow:hidden}[data-visual-page="fantasia-event"] .fantasia-photo-grid figure,[data-visual-page="cartea"] .cartea-gallery-grid figure{overflow:hidden}[data-visual-page="fantasia-event"] .fantasia-photo-grid img,[data-visual-page="cartea"] .cartea-gallery-grid img{transition:transform .6s ease}[data-visual-page="fantasia-event"] .fantasia-photo-grid figure:hover img,[data-visual-page="cartea"] .cartea-gallery-grid figure:hover img{transform:scale(1.045)}
   [data-visual-page="leadership"] .leadership-pillars{padding-block:clamp(80px,10vw,130px)}[data-visual-page="leadership"] .leadership-pillars-grid article{border-top-width:5px}[data-visual-page="collaborate"] .collaborate-audiences{padding-top:clamp(80px,9vw,124px)}[data-visual-page="collaborate"] .collaborate-audience-grid article{border-top-width:5px}
@@ -845,21 +938,6 @@ if (isPage('contact')) {
   document.querySelector('.form-note')?.remove();
 }
 
-if (isPage('about')) {
-  const portrait = document.querySelector('.portrait-placeholder');
-  if (portrait) {
-    portrait.classList.add('approved-portrait');
-    portrait.style.padding = '0';
-    portrait.style.overflow = 'hidden';
-    portrait.style.aspectRatio = '4 / 3';
-    portrait.innerHTML = '<img src="assets/dr-santi-portrait.jpg" alt="Dr Santi Dharmaputra, PhD">';
-    const image = portrait.querySelector('img');
-    image.style.display = 'block';
-    image.style.width = '100%';
-    image.style.height = '100%';
-    image.style.objectFit = 'cover';
-  }
-}
 
 const form = document.querySelector('#inquiry-form');
 if (form) {
