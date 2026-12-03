@@ -1540,5 +1540,653 @@
         ]
       }
     ]
+  },
+  {
+    "_id": "website.the-one-thing-employers-seek-beyond-a-leaders-resume",
+    "slug": "the-one-thing-employers-seek-beyond-a-leaders-resume",
+    "language": "en",
+    "translatedSlug": "hal-yang-dicari-perusahaan-selain-resume-seorang-pemimpin",
+    "title": "The One Thing Employers Seek Beyond a Leader's Resume",
+    "category": "Leadership at work",
+    "summary": "Drawing on her executive search experience in Australia and Indonesia, Santi explains why cultural fit matters when hiring leaders.",
+    "authorName": "Santi Dharmaputra, PhD",
+    "imageUrl": "/assets/articles/linkedin-featured/employers-leadership-culture-fit.png",
+    "sourceUrl": "https://www.linkedin.com/pulse/one-thing-employers-seek-beyond-leaders-resume-santi-dharmaputra-n0foc/",
+    "publishedAt": "2026-12-03T10:30:08.000Z",
+    "imageAlt": "A magnifying glass enlarges the word Culture on a newspaper.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "I used to lead executive search teams at two different firms in Australia and Indonesia. We partnered with clients to fill senior leadership positions, from managers to board directors. Our clients were mostly large corporations, both private and state-owned, as well as large educational institutions.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "During my career in executive search, acquaintances, friends, and family members often forwarded me the CVs of people they knew and asked me to match them with leadership jobs. They would explain that the person had graduated from a top university, had impressive achievements, had won awards, and would be a valuable addition to any company.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "I usually added those names to our database and processed them only if there was a position that appeared to be a possible match.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Executive search consultants are often known as head-hunters because they are seen as hunting for talent. Some people also call them matchmakers because they match leaders with leadership positions. A common misunderstanding is that head-hunting simply involves finding resumes and matching them to job descriptions.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "In reality, searching for and placing leaders is much more complicated than that.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "The biggest thing employers seek beyond a leader's resume is cultural fit.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "At first glance, leadership hiring may appear straightforward. Companies may seem to be looking for someone who can innovate a new product, build a new business line, increase revenue, or turn around a struggling operation.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "However, a successful track record alone is rarely enough.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Someone who successfully launched new cosmetic products in Companies A, B, and C will not automatically convince another cosmetic company that they can achieve the same result there. Likewise, being celebrated as a rainmaker in tyre manufacturing Companies X, Y, and Z does not automatically mean every prospective employer will want to hire that person.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Why is that?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "The key reason is the need for a cultural match between the candidate and the company. A strong CV is only one small part of the overall assessment. It may catch the attention of a researcher, who will place the person on a preliminary target list alongside others identified through market research.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "The researcher then passes the list to a consultant. The consultant reviews the candidates, compares their backgrounds with the job requirements, and checks publicly available information, including social media profiles and media coverage. If everything appears relevant, the consultant will contact the candidate for an interview.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "During that interview, the consultant asks a series of questions that have already been agreed upon with the client. The purpose is to assess whether there is a potential match between the candidate's leadership style and the client's culture.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "This stage is crucial because leadership hiring is usually linked to a specific mission. Employers are not only looking for someone with an impressive track record. They are looking for someone who can accomplish that mission within the environment and culture of their organization.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-15",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Culture is not only about whether an organization is private or state-owned, or whether employees communicate formally or informally. It also includes the character, personality, and leadership approach needed to succeed in a particular role.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "For example, some change-management roles require a highly disciplined leader in organizations where problems with accountability and compliance have become common. Other situations require a collaborative leader who can bring people on board with a product innovation. Some companies need an aggressive business development leader to open new markets.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "The list can be very long, but the principle remains the same. Executive search consultants shortlist candidates only when they see the strongest possible match based on the CV, market research, and interviews.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "For junior leadership positions such as team leader or junior manager, companies may consider experienced professionals who have not yet managed a team but have demonstrated leadership potential. Even in these cases, assessing suitability goes beyond reviewing qualifications and experience alone.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "This is one reason why executive search firms are often involved in leadership hiring. The complexity of finding the right leader becomes evident long before the search process itself begins.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "After candidates complete one or two interviews with the client, the next stage is usually reference checking. If the results are positive, some companies will also require psychological assessments and medical examinations before issuing an offer letter.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Although partnering with an executive search firm involves additional cost, many large organizations choose to do so. These firms spend years studying industries, mapping talent markets, and developing the skills needed to identify the most suitable candidates for leadership roles.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-en-22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Knowing that a strong resume is only the starting point, what will you do differently the next time a head-hunter contacts you?",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": "website.hal-yang-dicari-perusahaan-selain-resume-seorang-pemimpin",
+    "slug": "hal-yang-dicari-perusahaan-selain-resume-seorang-pemimpin",
+    "language": "id",
+    "translatedSlug": "the-one-thing-employers-seek-beyond-a-leaders-resume",
+    "title": "Hal yang Dicari Perusahaan Selain Resume Seorang Pemimpin",
+    "category": "Kepemimpinan di tempat kerja",
+    "summary": "Dari pengalamannya di bidang executive search di Australia dan Indonesia, Santi membahas mengapa kecocokan budaya penting saat merekrut pemimpin.",
+    "authorName": "Santi Dharmaputra, PhD",
+    "imageUrl": "/assets/articles/linkedin-featured/employers-leadership-culture-fit.png",
+    "sourceUrl": "https://www.linkedin.com/pulse/one-thing-employers-seek-beyond-leaders-resume-santi-dharmaputra-n0foc/",
+    "publishedAt": "2026-12-03T10:30:08.000Z",
+    "imageAlt": "Kaca pembesar menyorot kata Culture pada selembar koran.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-1",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Saya pernah memimpin tim executive search di dua perusahaan yang berbeda di Australia dan Indonesia. Kami bekerja sama dengan klien untuk mengisi posisi kepemimpinan senior, mulai dari level manajer hingga direktur dan anggota dewan. Klien kami sebagian besar adalah perusahaan besar, baik swasta maupun BUMN, serta institusi pendidikan berskala besar.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Selama berkarier di bidang executive search, teman, kenalan, dan keluarga sering mengirimkan CV orang-orang yang mereka kenal kepada saya dan meminta saya mencarikan posisi kepemimpinan yang sesuai. Mereka biasanya menjelaskan bahwa orang tersebut lulusan universitas ternama, memiliki pencapaian yang mengesankan, pernah meraih berbagai penghargaan, dan akan menjadi aset berharga bagi perusahaan mana pun.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-3",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Biasanya, saya memasukkan nama-nama tersebut ke dalam database kami dan baru memprosesnya jika ada posisi yang terlihat sesuai dengan profil mereka.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Konsultan executive search sering dikenal sebagai head-hunter karena dianggap bertugas mencari talenta. Sebagian orang juga menyebutnya matchmaker karena mempertemukan pemimpin dengan posisi kepemimpinan. Kesalahpahaman yang umum terjadi adalah bahwa head-hunting hanya berarti mencari CV dan mencocokkannya dengan job description.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Padahal, mencari dan menempatkan seorang pemimpin jauh lebih kompleks dari itu.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Hal terbesar yang dicari perusahaan, selain resume seorang pemimpin, adalah cultural fit.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Sekilas, proses perekrutan pemimpin mungkin terlihat sederhana. Perusahaan mungkin terlihat sedang mencari seseorang yang dapat menciptakan produk baru, membangun lini bisnis baru, meningkatkan pendapatan, atau membalikkan kondisi bisnis yang sedang mengalami kesulitan.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Namun, rekam jejak yang sukses saja jarang cukup.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Seseorang yang berhasil meluncurkan produk kosmetik baru di Perusahaan A, B, dan C tidak otomatis dapat meyakinkan perusahaan kosmetik lain bahwa orang tersebut akan mampu mencapai hasil yang sama di sana. Begitu pula, seseorang yang dikenal sebagai rainmaker di Perusahaan X, Y, dan Z dalam industri manufaktur ban tidak otomatis berarti setiap calon perusahaan akan tertarik untuk merekrutnya.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Mengapa demikian?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Alasan utamanya adalah kebutuhan akan kecocokan budaya antara kandidat dan perusahaan. CV yang kuat hanyalah salah satu bagian kecil dari keseluruhan proses penilaian. CV tersebut mungkin menarik perhatian seorang researcher, yang kemudian akan memasukkan nama kandidat ke dalam daftar awal bersama kandidat lain yang ditemukan melalui market research.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Researcher kemudian menyerahkan daftar tersebut kepada consultant. Consultant akan meninjau kandidat, membandingkan latar belakang mereka dengan kebutuhan posisi, serta memeriksa informasi yang tersedia untuk publik, termasuk profil media sosial dan pemberitaan di media. Jika semuanya terlihat relevan, consultant akan menghubungi kandidat untuk melakukan interview.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Dalam interview tersebut, consultant mengajukan serangkaian pertanyaan yang sebelumnya telah disepakati bersama klien. Tujuannya adalah untuk menilai apakah terdapat kecocokan antara gaya kepemimpinan kandidat dan budaya perusahaan klien.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Tahap ini sangat penting karena perekrutan pemimpin biasanya berkaitan dengan sebuah misi tertentu. Perusahaan tidak hanya mencari seseorang dengan rekam jejak yang mengesankan. Mereka mencari seseorang yang mampu menjalankan misi tersebut di dalam lingkungan dan budaya organisasi mereka.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-15",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Culture bukan hanya tentang apakah sebuah organisasi merupakan perusahaan swasta atau BUMN, atau apakah karyawannya berkomunikasi secara formal atau informal. Culture juga mencakup karakter, kepribadian, dan pendekatan kepemimpinan yang dibutuhkan untuk berhasil dalam suatu posisi tertentu.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Sebagai contoh, beberapa posisi change management membutuhkan pemimpin yang sangat disiplin dalam organisasi yang memiliki masalah dalam hal accountability dan compliance. Situasi lainnya membutuhkan pemimpin yang kolaboratif dan mampu mengajak orang lain untuk mendukung sebuah inovasi produk. Beberapa perusahaan membutuhkan pemimpin business development yang agresif untuk membuka pasar baru.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Daftarnya bisa sangat panjang, tetapi prinsipnya tetap sama. Konsultan executive search hanya akan memasukkan kandidat ke dalam shortlist ketika mereka melihat adanya kecocokan yang paling kuat berdasarkan CV, market research, dan hasil interview.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Untuk posisi kepemimpinan junior seperti team leader atau junior manager, perusahaan mungkin mempertimbangkan profesional berpengalaman yang belum pernah memimpin sebuah tim tetapi telah menunjukkan potensi kepemimpinan. Bahkan dalam situasi seperti ini, menilai kesesuaian kandidat tetap tidak cukup hanya dengan melihat kualifikasi dan pengalaman.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-19",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Inilah salah satu alasan mengapa perusahaan sering melibatkan executive search firm dalam proses perekrutan pemimpin. Kompleksitas dalam menemukan pemimpin yang tepat sudah terlihat jauh sebelum proses pencarian itu sendiri dimulai.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-20",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Setelah kandidat menjalani satu atau dua interview dengan klien, tahap berikutnya biasanya adalah reference checking. Jika hasilnya positif, beberapa perusahaan juga akan melakukan psychological assessment dan medical examination sebelum menerbitkan offer letter.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-21",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Meskipun bekerja sama dengan executive search firm membutuhkan biaya tambahan, banyak organisasi besar tetap memilih untuk melakukannya. Perusahaan-perusahaan tersebut menghabiskan bertahun-tahun untuk mempelajari berbagai industri, memetakan talent market, dan mengembangkan kemampuan yang dibutuhkan untuk mengidentifikasi kandidat yang paling sesuai untuk posisi kepemimpinan.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "employers-resume-id-22",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "span-1",
+            "text": "Dengan mengetahui bahwa resume yang kuat hanyalah titik awal, apa yang akan Anda lakukan secara berbeda saat seorang headhunter menghubungi Anda berikutnya?",
+            "marks": []
+          }
+        ]
+      }
+    ]
   }
 ]
