@@ -417,6 +417,7 @@ main .credentials p { margin: 0; }
   letter-spacing: -.04em;
 }
 .home-work-copy > p:not(.eyebrow) { max-width: 39ch; margin: 0 0 22px; }
+.home-work-copy .home-coaching-note { max-width: 39ch; margin: 0 0 22px; padding-inline-start: 1.2em; }
 .home-work-photo {
   display: block;
   grid-area: photo;
@@ -516,8 +517,6 @@ main .editorial-copy > p,
 .home-question-group a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   min-height: 48px;
   padding: 11px 14px;
   border: 1px solid rgba(250, 246, 237, .34);
@@ -539,24 +538,13 @@ main .editorial-copy > p,
   background-color: rgba(250, 246, 237, .15);
 }
 
-.home-question-group a span {
-  color: #f5d679;
-  flex: none;
-}
-
 .home-question-action {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-end;
   margin-top: clamp(20px, 3.5vw, 32px);
   padding-top: clamp(16px, 2vw, 24px);
   border-top: 1px solid rgba(250, 246, 237, .24);
-}
-
-.home-question-action p {
-  margin: 0;
-  color: #e3eee6;
 }
 
 .home-question-action .button {

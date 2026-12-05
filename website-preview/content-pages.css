@@ -80,7 +80,45 @@
   gap: 8px;
 }
 
-.article-body .article-share-links a {
-  padding: .6rem 1rem;
-  font-size: .875rem;
+.article-body .article-source .article-source-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border-color: #0a66c2;
+  background-color: #0a66c2;
+  color: #fff;
 }
+
+.article-body .article-source .article-source-linkedin:hover {
+  border-color: #004182;
+  background-color: #004182;
+}
+
+.article-social-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+}
+
+.article-body .article-share-links a {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-color: currentColor;
+  background-color: #fff;
+  color: var(--share-color, #164e42);
+}
+
+.article-body .article-share-links a:hover {
+  border-color: var(--share-color, #164e42);
+  background-color: var(--share-color, #164e42);
+  color: #fff;
+}
+
+.article-share-links [data-share-service="linkedin"] { --share-color: #0a66c2; }
+.article-share-links [data-share-service="facebook"] { --share-color: #0866ff; }
+.article-share-links [data-share-service="whatsapp"] { --share-color: #087756; }

@@ -571,19 +571,18 @@ function renderHomeQuestions(language) {
 
   const isIndonesian = language === 'id';
   const title = isIndonesian ? 'Apa yang sedang ingin Anda bicarakan?' : 'What would you like to talk about?';
-  const support = isIndonesian ? 'Ceritakan kebutuhan Anda langsung kepada Santi.' : 'Tell Santi what you are working through.';
   const action = isIndonesian ? 'Hubungi Santi via WhatsApp' : 'Chat with Santi on WhatsApp';
   const cards = homeQuestionGroups.map(({link, en, id}) => {
     const {title, questions} = isIndonesian ? id : en;
     const items = questions.map(question =>
-      '<li><a href="' + link + '">' + question + '<span aria-hidden="true">↗</span></a></li>'
+      '<li><a href="' + link + '">' + question + '</a></li>'
     ).join('');
     return '<div class="home-question-group"><h3>' + title + '</h3><ul>' + items + '</ul></div>';
   }).join('');
   banner.innerHTML = '<h2 id="home-questions-title">' + title + '</h2>' +
     '<div class="home-question-grid">' + cards + '</div>' +
-    '<div class="home-question-action"><p>' + support + '</p>' +
-    '<a class="button" href="https://wa.me/6287720666619">' + action + '<span aria-hidden="true">↗</span></a></div>';
+    '<div class="home-question-action">' +
+    '<a class="button" href="https://wa.me/6287720666619">' + action + '</a></div>';
 }
 
 function translatePage(language) {
@@ -659,7 +658,7 @@ function renderProgramOffers(language, showDetails = false) {
       ? `<button type="button" class="button program-card-cta" data-program-details="${offer.kind}" aria-haspopup="dialog" aria-describedby="${heading}">${label('Learn More')}</button>`
       : `<a class="button program-card-cta" href="${offer.href}" aria-describedby="${heading}">${label('Learn More')}</a>`;
     return `<article class="program-card program-card--${offer.appearance}">
-      <span class="program-kicker">${label(offer.audience)}</span>
+      ${showDetails ? `<span class="program-kicker">${label(offer.audience)}</span>` : ''}
       <h3 id="${heading}">${label(offer.title)}</h3>
       <p>${label(offer.description)}</p>
       ${action}
