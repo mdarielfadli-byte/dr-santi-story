@@ -1017,13 +1017,13 @@ const footer = document.querySelector('.site-footer');
 if (footer) {
   const footerCopy = document.documentElement.lang === 'id'
     ? {
-        descriptor: 'Membaca, kepemimpinan, dan pembelajaran sepanjang hayat—untuk keluarga, pendidik, dan komunitas yang ingin terus bertumbuh.',
+        descriptor: 'Kepemimpinan di tempat kerja dan di rumah—untuk profesional, organisasi, sekolah, dan komunitas orang tua.',
         explore: 'Jelajahi', about: 'Tentang Santi Dharmaputra, PhD', programs: 'Program & Layanan', partnership: 'Kemitraan',
         connect: 'Terhubung', stories: 'Cerita & Referensi', articles: 'Artikel', collaborate: 'Kolaborasi', contact: 'Kontak',
         contactTitle: 'Kontak', copyright: '© 2026 Dr Santi’s Story. Hak cipta dilindungi.'
       }
     : {
-        descriptor: 'Reading, leadership & lifelong learning—for families, educators, and communities that want to keep growing.',
+        descriptor: 'Leadership at work and at home—for professionals, organisations, schools, and parent communities.',
         explore: 'Explore', about: 'About Santi Dharmaputra, PhD', programs: 'Programs & Services', partnership: 'Partnership',
         connect: 'Connect', stories: 'Stories & Resources', articles: 'Articles', collaborate: 'Collaborate', contact: 'Contact',
         contactTitle: 'Contact', copyright: '© 2026 Dr Santi’s Story. All rights reserved.'
