@@ -524,6 +524,68 @@ function renderContactBanners(language) {
   });
 }
 
+const homeQuestionGroups = [
+  {
+    link: 'https://mdarielfadli-byte.github.io/dr-santi-story/parenting-reading-preview.html',
+    en: {
+      title: 'Leadership in the Home',
+      questions: [
+        'Are you worried about how much time your child spends on screens?',
+        'Is your child having a hard time making friends at school?',
+        'Does it feel like conversations at home go nowhere?'
+      ]
+    },
+    id: {
+      title: 'Kepemimpinan di Rumah',
+      questions: [
+        'Apakah anak makin lekat dengan gawai dan Anda khawatir dengan tumbuh kembangnya?',
+        'Apakah anak kesulitan bergaul dengan teman-temannya di sekolah?',
+        'Apakah percakapan di rumah terasa sulit, seolah anak tidak mendengarkan?'
+      ]
+    }
+  },
+  {
+    link: 'https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html',
+    en: {
+      title: 'Leadership at Work',
+      questions: [
+        'Why do we keep missing our targets even when the team works hard?',
+        'How can I help my team work better together?',
+        'Why do decisions from meetings so often go nowhere?'
+      ]
+    },
+    id: {
+      title: 'Kepemimpinan di Tempat Kerja',
+      questions: [
+        'Mengapa target belum tercapai meski tim sudah bekerja keras?',
+        'Bagaimana membantu tim bekerja lebih kompak?',
+        'Mengapa keputusan rapat sering tidak ditindaklanjuti?'
+      ]
+    }
+  }
+];
+
+function renderHomeQuestions(language) {
+  const banner = document.querySelector('[data-home-questions]');
+  if (!banner) return;
+
+  const isIndonesian = language === 'id';
+  const title = isIndonesian ? 'Apa yang sedang ingin Anda bicarakan?' : 'What would you like to talk about?';
+  const support = isIndonesian ? 'Ceritakan kebutuhan Anda langsung kepada Santi.' : 'Tell Santi what you are working through.';
+  const action = isIndonesian ? 'Hubungi Santi via WhatsApp' : 'Chat with Santi on WhatsApp';
+  const cards = homeQuestionGroups.map(({link, en, id}) => {
+    const {title, questions} = isIndonesian ? id : en;
+    const items = questions.map(question =>
+      '<li><a href="' + link + '">' + question + '<span aria-hidden="true">↗</span></a></li>'
+    ).join('');
+    return '<div class="home-question-group"><h3>' + title + '</h3><ul>' + items + '</ul></div>';
+  }).join('');
+  banner.innerHTML = '<h2 id="home-questions-title">' + title + '</h2>' +
+    '<div class="home-question-grid">' + cards + '</div>' +
+    '<div class="home-question-action"><p>' + support + '</p>' +
+    '<a class="button" href="https://wa.me/6287720666619">' + action + '<span aria-hidden="true">↗</span></a></div>';
+}
+
 function translatePage(language) {
   const dictionary = language === 'id' ? toIndonesian : toEnglish;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -549,6 +611,7 @@ function translatePage(language) {
   const homeOffers = document.querySelector('[data-program-offers]');
   if (homeOffers) homeOffers.innerHTML = renderProgramOffers(language);
   renderContactBanners(language);
+  renderHomeQuestions(language);
   usePublishedPhotos();
   enhancePageMotion();
   enhanceEditorialComposition();
