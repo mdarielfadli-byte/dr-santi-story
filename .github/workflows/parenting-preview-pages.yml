@@ -21,12 +21,20 @@ jobs:
     steps:
       - name: Check out preview branch
         uses: actions/checkout@v4
+      - name: Check out the reviewed PR 5 snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: 18fe656f1eedd75316637d1e722fe28875ac828c
+          path: _pr-5-source
+          persist-credentials: false
       - name: Prepare static preview
         run: |
           mkdir -p _site
           cp parenting-reading-preview.html parenting-reading-preview.css leadership-at-work-preview.html leadership-at-work.css styles.css campaign.css campaign-refinements.css campaign.js _site/
           cp -R assets _site/assets
           cp -R website-preview _site/website-preview
+          cp -R _pr-5-source/website-preview _site/pr-5
+          find _site/pr-5 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -exec sed -i 's|/dr-santi-story/website-preview|/dr-santi-story/pr-5|g' {} +
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
