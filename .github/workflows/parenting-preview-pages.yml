@@ -24,7 +24,7 @@ jobs:
       - name: Check out the reviewed PR 5 snapshot
         uses: actions/checkout@v4
         with:
-          ref: 0f017ad56a9e84923d6d44711fe77aa1dbac3689
+          ref: b9773e0c188dd8115dcf2ca5b03ada31d853448e
           path: _pr-5-source
           persist-credentials: false
       - name: Prepare static preview
