@@ -499,31 +499,6 @@ function updateLanguageControl(language) {
   languageButton.title = language === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
 }
 
-// Edit this copy and image to update the contact banner across the site.
-const contactBanner = {
-  image: 'assets/home-cta-books.webp',
-  en: {
-    title: 'Have a conversation in mind?',
-    body: 'Tell us who you are bringing together and what you would like to explore.',
-    action: 'Contact Us'
-  },
-  id: {
-    title: 'Ada hal yang ingin dibicarakan?',
-    body: 'Ceritakan siapa yang ingin Anda kumpulkan dan hal apa yang ingin dibahas.',
-    action: 'Hubungi Kami'
-  }
-};
-
-function renderContactBanners(language) {
-  const {title, body, action} = contactBanner[language] || contactBanner.en;
-  const fromFile = location.protocol === 'file:';
-  const contact = fromFile ? 'contact.html' : '/contact';
-  const image = previewBase + '/' + contactBanner.image;
-  document.querySelectorAll('[data-contact-banner]').forEach(banner => {
-    banner.innerHTML = `<div class="site-cta-copy"><h2>${title}</h2><p>${body}</p><a class="button button-cream" href="${contact}">${action}</a></div><img class="site-cta-art site-cta-art--cutout" src="${image}" alt="" loading="lazy" decoding="async">`;
-  });
-}
-
 const homeQuestionGroups = [
   {
     link: 'https://mdarielfadli-byte.github.io/dr-santi-story/parenting-reading-preview.html',
@@ -565,9 +540,24 @@ const homeQuestionGroups = [
   }
 ];
 
-function renderHomeQuestions(language) {
-  const banner = document.querySelector('[data-home-questions]');
-  if (!banner) return;
+function renderQuestionCTA(language) {
+  const main = document.querySelector('main');
+  if (!main) return;
+
+  main.querySelectorAll('[data-contact-banner]').forEach(legacy => {
+    const wrapper = legacy.parentElement;
+    if (wrapper.matches('.corporate-cta, .collaborate-invitation') && wrapper.children.length === 1) {
+      wrapper.remove();
+    } else {
+      legacy.remove();
+    }
+  });
+
+  let banner = main.querySelector('[data-home-questions]');
+  if (!banner) {
+    main.insertAdjacentHTML('beforeend', '<div id="home-contact" class="section-shell home-contact-shell"><section class="home-questions-cta" data-home-questions aria-labelledby="home-questions-title"></section></div>');
+    banner = main.querySelector('[data-home-questions]');
+  }
 
   const isIndonesian = language === 'id';
   const title = isIndonesian ? 'Apa yang sedang ingin Anda bicarakan?' : 'What would you like to talk about?';
@@ -609,8 +599,7 @@ function translatePage(language) {
   renderLocalizedPage(language);
   const homeOffers = document.querySelector('[data-program-offers]');
   if (homeOffers) homeOffers.innerHTML = renderProgramOffers(language);
-  renderContactBanners(language);
-  renderHomeQuestions(language);
+  renderQuestionCTA(language);
   usePublishedPhotos();
   enhancePageMotion();
   enhanceEditorialComposition();
