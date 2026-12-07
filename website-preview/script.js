@@ -636,16 +636,19 @@ const programOffers = [
   {
     kind: 'coaching', appearance: 'learning', title: 'Leadership Coaching', audience: 'Individuals & groups',
     description: 'Work through a leadership challenge and decide what to do next in individual or group coaching.',
+    homeDescription: "Navigate leadership challenges, career transitions, and important professional decisions through personalized individual or group coaching.",
     href: 'https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html'
   },
   {
     kind: 'workshops', appearance: 'families', title: 'Workshops & Learning Programs', audience: 'Parents, educators & teams',
     description: 'Build reading habits at home or make learning part of your team’s routine.',
+    homeDescription: "Empowering women to navigate career and life transitions, develop leadership capabilities, and grow personally and professionally through meaningful learning experiences.",
     href: 'programs-services.html#ways-to-work'
   },
   {
     kind: 'speaking', appearance: 'talks', title: 'Speaking & Sharing Sessions', audience: 'Events, communities & podcasts',
     description: 'Invite Santi to speak about leadership, parenting, reading, or lifelong learning.',
+    homeDescription: "Engage audiences across organizations, schools, and communities through insightful talks and facilitated discussions on leadership, women's development, parenting, and lifelong learning.",
     href: 'speaking-collaboration.html'
   }
 ];
@@ -660,7 +663,7 @@ function renderProgramOffers(language, showDetails = false) {
     return `<article class="program-card program-card--${offer.appearance}">
       ${showDetails ? `<span class="program-kicker">${label(offer.audience)}</span>` : ''}
       <h3 id="${heading}">${label(offer.title)}</h3>
-      <p>${label(offer.description)}</p>
+      <p>${!showDetails && language === 'en' ? offer.homeDescription : label(offer.description)}</p>
       ${action}
     </article>`;
   }).join('');
