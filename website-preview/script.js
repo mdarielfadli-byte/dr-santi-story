@@ -561,7 +561,7 @@ function renderQuestionCTA(language) {
 
   const isIndonesian = language === 'id';
   const title = isIndonesian ? 'Apa yang sedang ingin Anda bicarakan?' : 'What would you like to talk about?';
-  const action = isIndonesian ? 'Hubungi Santi via WhatsApp' : 'Chat with Santi on WhatsApp';
+  const action = isIndonesian ? 'Hubungi Kami' : 'Contact Us';
   const cards = homeQuestionGroups.map(({link, en, id}) => {
     const {title, questions} = isIndonesian ? id : en;
     const items = questions.map(question =>
