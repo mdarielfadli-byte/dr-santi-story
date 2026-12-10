@@ -246,6 +246,8 @@ const translationPairs = [
   ["Contact","Kontak"],
   ["Start a conversation","Mulai percakapan"],
   ["Explore programs","Jelajahi program"],
+  ["Leadership coaching session","Sesi coaching kepemimpinan"],
+  ["Santi Dharmaputra in a coaching conversation","Santi Dharmaputra dalam sesi coaching"],
   ["About Santi Dharmaputra, PhD","Tentang Santi Dharmaputra, PhD"],
   ["Articles","Artikel"],
   ["Partnership","Kemitraan"],
