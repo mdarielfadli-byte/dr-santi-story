@@ -151,6 +151,8 @@ const translationPairs = [
   ['Purposeful sessions for educators and leaders who want to build curiosity into everyday culture.', 'Sesi bagi pendidik dan pemimpin yang ingin menumbuhkan rasa ingin tahu dalam keseharian.'],
   ['Explore event stories', 'Lihat dokumentasi acara'],
   ['Explore Leadership in the Home', 'Kenali kepemimpinan di rumah'],
+  ["Leadership coaching session","Sesi coaching kepemimpinan"],
+  ["Santi Dharmaputra in a coaching conversation","Santi Dharmaputra dalam sesi coaching"],
   ['PhD in Sociology & Language', 'PhD di bidang Sosiologi dan Bahasa'],
   ['For schools, communities & organisations', 'Untuk sekolah, komunitas, dan organisasi'],
   ['Dr Santi’s Story brings together parents, educators, and leaders who see how everyday habits—how we talk, read, and care for one another—shape the way we grow and lead, at home and at work.', 'Dr Santi’s Story mengajak orang tua, pendidik, dan para pemimpin melihat bagaimana kebiasaan sehari-hari membentuk cara kita bertumbuh dan memimpin. Semuanya berawal dari cara kita berbicara, membaca, dan saling peduli, baik di rumah maupun di tempat kerja.'],
