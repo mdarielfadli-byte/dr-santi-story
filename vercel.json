@@ -25,6 +25,227 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/about",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/en/about",
+      "permanent": false
+    },
+    {
+      "source": "/programs-services",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/programs-services",
+      "permanent": false
+    },
+    {
+      "source": "/programs-services",
+      "destination": "/en/programs-services",
+      "permanent": false
+    },
+    {
+      "source": "/speaking-collaboration",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/speaking-collaboration",
+      "permanent": false
+    },
+    {
+      "source": "/speaking-collaboration",
+      "destination": "/en/speaking-collaboration",
+      "permanent": false
+    },
+    {
+      "source": "/stories-resources",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/stories-resources",
+      "permanent": false
+    },
+    {
+      "source": "/stories-resources",
+      "destination": "/en/stories-resources",
+      "permanent": false
+    },
+    {
+      "source": "/stories-resources/cartea",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/stories-resources/cartea",
+      "permanent": false
+    },
+    {
+      "source": "/stories-resources/cartea",
+      "destination": "/en/stories-resources/cartea",
+      "permanent": false
+    },
+    {
+      "source": "/fantasia",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/fantasia",
+      "permanent": false
+    },
+    {
+      "source": "/fantasia",
+      "destination": "/en/fantasia",
+      "permanent": false
+    },
+    {
+      "source": "/fantasia-event",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/fantasia-event",
+      "permanent": false
+    },
+    {
+      "source": "/fantasia-event",
+      "destination": "/en/fantasia-event",
+      "permanent": false
+    },
+    {
+      "source": "/partnership",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/partnership",
+      "permanent": false
+    },
+    {
+      "source": "/partnership",
+      "destination": "/en/partnership",
+      "permanent": false
+    },
+    {
+      "source": "/collaborate",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/collaborate",
+      "permanent": false
+    },
+    {
+      "source": "/collaborate",
+      "destination": "/en/collaborate",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/contact",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/en/contact",
+      "permanent": false
+    },
+    {
+      "source": "/corporate",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/corporate",
+      "permanent": false
+    },
+    {
+      "source": "/corporate",
+      "destination": "/en/corporate",
+      "permanent": false
+    },
+    {
+      "source": "/leadership-in-the-home",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "destination": "/id/leadership-in-the-home",
+      "permanent": false
+    },
+    {
+      "source": "/leadership-in-the-home",
+      "destination": "/en/leadership-in-the-home",
+      "permanent": false
+    },
+    {
       "source": "/articles",
       "destination": "/stories-resources#articles",
       "permanent": true
