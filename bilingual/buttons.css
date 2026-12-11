@@ -1,0 +1,62 @@
+/* Shared CTA sizing overrides older page-specific button dimensions. */
+.button:is(.button-primary, .button-secondary),
+.site-header .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem !important;
+  box-sizing: border-box;
+  min-height: 44px !important;
+  max-width: 100%;
+  padding: .6rem 1rem !important;
+  border: 1px solid var(--cta-border) !important;
+  border-radius: 999px !important;
+  background: var(--cta-bg) !important;
+  color: var(--cta-ink) !important;
+  font: 700 .875rem/1.4 var(--sans, "DM Sans", Arial, sans-serif) !important;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.button-primary,
+.site-header .nav-cta {
+  --cta-bg: #1c7965;
+  --cta-border: #1c7965;
+  --cta-ink: #fffdfa;
+  --cta-hover: #15584a;
+}
+
+.button-secondary {
+  --cta-bg: #fffdfa;
+  --cta-border: #1f5b4c;
+  --cta-ink: #17483d;
+  --cta-hover: #e3efe7;
+}
+
+.home-question-action .button-primary,
+.work-reserve .work-whatsapp-button {
+  --cta-bg: #f2d475;
+  --cta-border: #f2d475;
+  --cta-ink: #173d35;
+  --cta-hover: #ffe59c;
+}
+
+.button.article-source-linkedin {
+  --cta-bg: #0a66c2;
+  --cta-border: #0a66c2;
+  --cta-ink: #fff;
+  --cta-hover: #084c91;
+}
+
+.button:is(.button-primary, .button-secondary):hover,
+.site-header .nav-cta:hover {
+  background: var(--cta-hover) !important;
+}
+
+.button:is(.button-primary, .button-secondary):focus-visible,
+.site-header .nav-cta:focus-visible {
+  outline: 2px solid #106f60;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fffdfa;
+}

@@ -91,7 +91,7 @@ if (nav) {
     <summary>Leadership</summary>
     <div class="nav-leadership-links">
       <a href="/leadership-in-the-home">Leadership in the Home</a>
-      <a href="https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html">Leadership at Work</a>
+      <a href="/leadership-at-work">Leadership at Work</a>
     </div>`;
   leadershipMenu.querySelectorAll('a').forEach(link => {
     const href = link.getAttribute('href');
@@ -522,7 +522,7 @@ const homeQuestionGroups = [
     }
   },
   {
-    link: 'https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html',
+    link: '/leadership-at-work',
     en: {
       title: 'Leadership at Work',
       questions: [
@@ -574,7 +574,7 @@ function renderQuestionCTA(language) {
   banner.innerHTML = '<h2 id="home-questions-title">' + title + '</h2>' +
     '<div class="home-question-grid">' + cards + '</div>' +
     '<div class="home-question-action">' +
-    '<a class="button" href="https://wa.me/6287720666619">' + action + '</a></div>';
+    '<a class="button button-primary" href="https://wa.me/6287720666619">' + action + '</a></div>';
 }
 
 function translatePage(language) {
@@ -628,7 +628,7 @@ const programOffers = [
     kind: 'coaching', appearance: 'learning', title: 'Leadership Coaching', audience: 'Individuals & groups',
     description: 'Work through a leadership challenge and decide what to do next in individual or group coaching.',
     homeDescription: "Navigate leadership challenges, career transitions, and important professional decisions through personalized individual or group coaching.",
-    href: 'https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html'
+    href: '/leadership-at-work'
   },
   {
     kind: 'workshops', appearance: 'families', title: 'Workshops & Learning Programs', audience: 'Parents, educators & teams',
@@ -649,8 +649,8 @@ function renderProgramOffers(language, showDetails = false) {
   const cards = programOffers.map(offer => {
     const heading = `program-${offer.kind}-title`;
     const action = showDetails && offer.kind !== 'coaching'
-      ? `<button type="button" class="button program-card-cta" data-program-details="${offer.kind}" aria-haspopup="dialog" aria-describedby="${heading}">${label('Learn More')}</button>`
-      : `<a class="button program-card-cta" href="${offer.href}" aria-describedby="${heading}">${label('Learn More')}</a>`;
+      ? `<button type="button" class="button program-card-cta button-secondary" data-program-details="${offer.kind}" aria-haspopup="dialog" aria-describedby="${heading}">${label('Learn More')}</button>`
+      : `<a class="button program-card-cta button-secondary" href="${offer.href}" aria-describedby="${heading}">${label('Learn More')}</a>`;
     return `<article class="program-card program-card--${offer.appearance}">
       ${showDetails ? `<span class="program-kicker">${label(offer.audience)}</span>` : ''}
       <h3 id="${heading}">${label(offer.title)}</h3>
@@ -672,7 +672,7 @@ function renderLocalizedPage(language) {
       ? { eyebrow: 'Fantasia · 12 September 2026', title: 'Ruang kecil untuk cerita, imajinasi, dan rasa ingin tahu.', intro: 'Fantasia adalah pertemuan hangat dari Dr Santi’s Story—untuk keluarga dan komunitas yang ingin kembali dekat dengan buku, percakapan, dan kemungkinan-kemungkinan kecil yang tumbuh dari sana.', detail: 'Detail waktu, lokasi, dan susunan acara akan dibagikan melalui undangan.', cta: 'Ambil 7 Days Reading Ritual', note: 'Bawa pulang sebuah ritual kecil untuk diteruskan di rumah.', cards: [['01', 'Cerita untuk dimasuki', 'Buku, suara, dan gagasan yang membuka jalan baru menuju pertanyaan yang akrab.'], ['02', 'Percakapan untuk dibawa pulang', 'Pertukaran yang hangat, reflektif, dan dekat dengan kehidupan sehari-hari.'], ['03', 'Ritual untuk diteruskan', 'Langkah kecil agar membaca dan rasa ingin tahu tetap hidup setelah pertemuan.']], invitation: 'Mulai dari tujuh hari yang sederhana.', invitationText: 'Unduh panduan membaca bersama anak di rumah, lalu nantikan kabar berikutnya dari Dr Santi’s Story.', link: 'Dapatkan panduan' }
       : { eyebrow: 'Fantasia · 12 September 2026', title: 'A small room for stories, imagination, and curiosity.', intro: 'Fantasia is a warm gathering by Dr Santi’s Story for families and communities who want to return to books, conversation, and the small possibilities that grow from them.', detail: 'The time, venue, and programme will be shared through the invitation.', cta: 'Get the 7 Days Reading Ritual', note: 'Take home one small ritual to continue at home.', cards: [['01', 'Stories to enter', 'Books, voices, and ideas that open a new way into a familiar question.'], ['02', 'Conversations to carry', 'Warm, reflective exchanges that stay close to everyday life.'], ['03', 'Rituals to continue', 'Small steps that keep reading and curiosity alive after the gathering.']], invitation: 'Begin with seven simple days.', invitationText: 'Download a guide for reading together at home, then look out for the next update from Dr Santi’s Story.', link: 'Get the guide' };
     document.title = `Fantasia | Dr Santi’s Story`;
-    main.innerHTML = `<section class="fantasia-warm-hero"><div class="section-shell fantasia-warm-layout"><div class="fantasia-warm-copy"><p class="eyebrow light">${copy.eyebrow}</p><h1>Fantasia</h1><p class="fantasia-warm-title">${copy.title}</p><p class="lead">${copy.intro}</p><p class="fantasia-event-note">${copy.detail}</p><a class="button button-cream" href="fantasia/reading-ritual.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="fantasia-warm-photo"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-reading.webp" alt="${language === 'id' ? 'Santi Dharmaputra, PhD bersama buku pilihannya' : 'Santi Dharmaputra, PhD with one of her book choices'}"><figcaption>${copy.note}</figcaption></figure></div></section><section class="section-shell fantasia-gathering"><p class="eyebrow">${language === 'id' ? 'Yang akan tinggal lebih lama' : 'What stays with you'}</p><h2>${copy.note}</h2><div class="fantasia-gathering-grid">${copy.cards.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="fantasia-ritual-invite"><div class="section-shell"><div><p class="eyebrow light">7 Days Reading Ritual</p><h2>${copy.invitation}</h2></div><div><p>${copy.invitationText}</p><a class="button button-cream" href="fantasia/reading-ritual.html">${copy.link} <span aria-hidden="true">→</span></a></div></div></section>`;
+    main.innerHTML = `<section class="fantasia-warm-hero"><div class="section-shell fantasia-warm-layout"><div class="fantasia-warm-copy"><p class="eyebrow light">${copy.eyebrow}</p><h1>Fantasia</h1><p class="fantasia-warm-title">${copy.title}</p><p class="lead">${copy.intro}</p><p class="fantasia-event-note">${copy.detail}</p><a class="button button-cream button-primary" href="fantasia/reading-ritual.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="fantasia-warm-photo"><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/dr-santi-reading.webp" alt="${language === 'id' ? 'Santi Dharmaputra, PhD bersama buku pilihannya' : 'Santi Dharmaputra, PhD with one of her book choices'}"><figcaption>${copy.note}</figcaption></figure></div></section><section class="section-shell fantasia-gathering"><p class="eyebrow">${language === 'id' ? 'Yang akan tinggal lebih lama' : 'What stays with you'}</p><h2>${copy.note}</h2><div class="fantasia-gathering-grid">${copy.cards.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="fantasia-ritual-invite"><div class="section-shell"><div><p class="eyebrow light">7 Days Reading Ritual</p><h2>${copy.invitation}</h2></div><div><p>${copy.invitationText}</p><a class="button button-cream button-primary" href="fantasia/reading-ritual.html">${copy.link} <span aria-hidden="true">→</span></a></div></div></section>`;
     main.querySelector('.fantasia-ritual-invite')?.remove();
     const heroButton = main.querySelector('.fantasia-warm-copy .button');
     heroButton.href = 'fantasia-event.html';
@@ -687,7 +687,7 @@ function renderLocalizedPage(language) {
     archivedHeroButton.href = '#reading-ritual';
     archivedHeroButton.innerHTML = `${copy.cta} <span aria-hidden="true">↓</span>`;
     ritual.id = 'reading-ritual';
-    ritual.innerHTML = `<div class="section-shell fantasia-ritual-form-layout"><div class="ritual-story"><p class="eyebrow light">${ritualCopy.eyebrow}</p><h2>${ritualCopy.title}</h2><p>${ritualCopy.text}</p><p class="ritual-detail">${ritualCopy.detail}</p></div><form class="ritual-form" id="reading-ritual-form" novalidate><label>${ritualCopy.name}<input name="name" autocomplete="name" required></label><label>${ritualCopy.email}<input name="email" type="email" autocomplete="email" required></label><label class="ritual-consent"><input type="checkbox" name="consent" required><span>${ritualCopy.consent}</span></label><button class="button button-cream" type="submit">${ritualCopy.button} <span aria-hidden="true">→</span></button><p class="ritual-response" aria-live="polite" data-response="${ritualCopy.response}"></p></form></div>`;
+    ritual.innerHTML = `<div class="section-shell fantasia-ritual-form-layout"><div class="ritual-story"><p class="eyebrow light">${ritualCopy.eyebrow}</p><h2>${ritualCopy.title}</h2><p>${ritualCopy.text}</p><p class="ritual-detail">${ritualCopy.detail}</p></div><form class="ritual-form" id="reading-ritual-form" novalidate><label>${ritualCopy.name}<input name="name" autocomplete="name" required></label><label>${ritualCopy.email}<input name="email" type="email" autocomplete="email" required></label><label class="ritual-consent"><input type="checkbox" name="consent" required><span>${ritualCopy.consent}</span></label><button class="button button-cream button-primary" type="submit">${ritualCopy.button} <span aria-hidden="true">→</span></button><p class="ritual-response" aria-live="polite" data-response="${ritualCopy.response}"></p></form></div>`;
     const ritualForm = ritual.querySelector('.ritual-form');
     ritualForm.insertAdjacentHTML('afterbegin', `<div class="ritual-form-intro ritual-form-heading"><span>${ritualCopy.formEyebrow}</span><h3>${ritualCopy.formTitle}</h3><p>${ritualCopy.formDetail}</p></div>`);
     const phoneField = document.createElement('label');
@@ -813,7 +813,7 @@ function renderLocalizedPage(language) {
           closeText: 'Let’s begin with what is real and needed.'
         };
     document.title = language === 'id' ? 'Kolaborasi | Dr Santi’s Story' : 'Collaborate | Dr Santi’s Story';
-    main.innerHTML = `<section class="collaborate-hero"><div class="section-shell collaborate-hero-inner"><div><p class="eyebrow light">${copy.eyebrow}</p><h1>${copy.title}</h1><p class="lead">${copy.intro}</p><a class="button button-cream" href="contact.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="collaborate-hero-photo"><img src="/assets/dr-santi-portrait.webp" alt="${language === 'id' ? 'Santi Dharmaputra, PhD di ruang bacanya' : 'Santi Dharmaputra, PhD in her reading space'}"></figure></div></section><section class="section-shell collaborate-audiences"><p class="eyebrow">${language === 'id' ? 'Ruang yang bisa kita bangun bersama' : 'Spaces we can build together'}</p><h2>${copy.focus}</h2><div class="collaborate-audience-grid">${copy.audiences.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="collaborate-invitation"><div class="section-shell site-cta-banner" data-contact-banner></div></section>`;
+    main.innerHTML = `<section class="collaborate-hero"><div class="section-shell collaborate-hero-inner"><div><p class="eyebrow light">${copy.eyebrow}</p><h1>${copy.title}</h1><p class="lead">${copy.intro}</p><a class="button button-cream button-primary" href="contact.html">${copy.cta} <span aria-hidden="true">→</span></a></div><figure class="collaborate-hero-photo"><img src="/assets/dr-santi-portrait.webp" alt="${language === 'id' ? 'Santi Dharmaputra, PhD di ruang bacanya' : 'Santi Dharmaputra, PhD in her reading space'}"></figure></div></section><section class="section-shell collaborate-audiences"><p class="eyebrow">${language === 'id' ? 'Ruang yang bisa kita bangun bersama' : 'Spaces we can build together'}</p><h2>${copy.focus}</h2><div class="collaborate-audience-grid">${copy.audiences.map(([number, title, description]) => `<article><span>${number}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section><section class="collaborate-invitation"><div class="section-shell site-cta-banner" data-contact-banner></div></section>`;
     return;
   }
   if (!isPage('programs-services')) return;
