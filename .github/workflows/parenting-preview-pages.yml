@@ -27,6 +27,12 @@ jobs:
           ref: d7d8d4a3ff80c307ba66dc4389a63fddf71d619b
           path: _pr-5-source
           persist-credentials: false
+      - name: Check out the PR 6 gallery revision
+        uses: actions/checkout@v4
+        with:
+          ref: 2a08b3bb2f499366b0c8a8d75636e4579fcc9f1a
+          path: _pr-6-source
+          persist-credentials: false
       - name: Prepare static preview
         run: |
           mkdir -p _site
@@ -35,6 +41,34 @@ jobs:
           cp -R website-preview _site/website-preview
           cp -R _pr-5-source/website-preview _site/pr-5
           find _site/pr-5 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -exec sed -i 's|/dr-santi-story/website-preview|/dr-santi-story/pr-5|g' {} +
+          mkdir -p _site/pr-6
+          cp -R _pr-6-source/{en,id,bilingual,assets} _site/pr-6/
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          prefix = '/dr-santi-story/pr-6'
+          preview = Path('_site/pr-6')
+          internal = re.compile(r"(?<![a-zA-Z0-9_./-])/(en|id|bilingual|assets)(?=[/\"'?#]|$)")
+          production_pages = re.compile(r"(?<![a-zA-Z0-9_./-])/(leadership-at-work|parenting-reading|events)(?=[/\"'?#]|$)")
+
+          for item in preview.rglob('*'):
+              if item.suffix not in {'.html', '.js', '.css', '.json'}:
+                  continue
+              text = item.read_text(encoding='utf-8')
+              text = internal.sub(lambda match: prefix + match[0], text)
+              text = production_pages.sub(lambda match: 'https://www.drsantistory.com' + match[0], text)
+              if item.suffix == '.html':
+                  if 'name="robots"' not in text:
+                      text = text.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1)
+              elif item == preview / 'bilingual/script.js':
+                  text = text.replace("const previewBase = '';", f"const previewBase = '{prefix}';")
+                  text = text.replace("const previewPath = location.pathname.replace", "const previewPath = removePreviewBase(location.pathname).replace")
+                  text = text.replace("return "+chr(96)+"/${language}${clean}"+chr(96), "return "+chr(96)+"${previewBase}/${language}${clean}/"+chr(96))
+                  text = text.replace("    submitButton.disabled = true;\n    response.textContent = 'Sending your inquiry…';", "    response.textContent = 'The inquiry form is available on the live website.';\n    return;")
+              item.write_text(text, encoding='utf-8')
+          (preview / 'index.html').write_text('<!doctype html><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=en/"><a href="en/">Open PR #6 preview</a>', encoding='utf-8')
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
