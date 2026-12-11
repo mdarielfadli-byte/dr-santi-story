@@ -30,7 +30,7 @@ jobs:
       - name: Check out the PR 6 gallery revision
         uses: actions/checkout@v4
         with:
-          ref: 2a08b3bb2f499366b0c8a8d75636e4579fcc9f1a
+          ref: 95dda4faded2b0fe9211c2a5e97e829fb6866731
           path: _pr-6-source
           persist-credentials: false
       - name: Prepare static preview
