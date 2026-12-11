@@ -88,6 +88,12 @@ if (campaignForm) {
       if (typeof window.fbq === 'function') {
         window.fbq('track', 'Lead');
       }
+      if (campaignForm.dataset.success === 'inline') {
+        campaignForm.reset();
+        response.textContent = 'Permintaan Anda sudah diterima. Tim Dr Santi’s Story akan menghubungi Anda.';
+        button.disabled = false;
+        return;
+      }
       const thankYouPath = window.location.protocol === 'file:'
         ? 'campaign-thank-you.html'
         : '/parenting-reading/thanks';
