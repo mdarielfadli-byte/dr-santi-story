@@ -246,6 +246,8 @@ const translationPairs = [
   ["Contact","Kontak"],
   ["Start a conversation","Mulai percakapan"],
   ["Explore programs","Jelajahi program"],
+  ["Leadership coaching session","Sesi coaching kepemimpinan"],
+  ["Santi Dharmaputra in a coaching conversation","Santi Dharmaputra dalam sesi coaching"],
   ["About Santi Dharmaputra, PhD","Tentang Santi Dharmaputra, PhD"],
   ["Articles","Artikel"],
   ["Partnership","Kemitraan"],
@@ -499,29 +501,80 @@ function updateLanguageControl(language) {
   languageButton.title = language === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia';
 }
 
-// Edit this copy and image to update the contact banner across the site.
-const contactBanner = {
-  image: 'assets/home-cta-books.webp',
-  en: {
-    title: 'Have a conversation in mind?',
-    body: 'Tell us who you are bringing together and what you would like to explore.',
-    action: 'Contact Us'
+const homeQuestionGroups = [
+  {
+    link: 'https://mdarielfadli-byte.github.io/dr-santi-story/parenting-reading-preview.html',
+    en: {
+      title: 'Leadership in the Home',
+      questions: [
+        'Are you worried about how much time your child spends on screens?',
+        'Is your child having a hard time making friends at school?',
+        'Does it feel like conversations at home go nowhere?'
+      ]
+    },
+    id: {
+      title: 'Kepemimpinan di Rumah',
+      questions: [
+        'Apakah anak makin lekat dengan gawai dan Anda khawatir dengan tumbuh kembangnya?',
+        'Apakah anak kesulitan bergaul dengan teman-temannya di sekolah?',
+        'Apakah percakapan di rumah terasa sulit, seolah anak tidak mendengarkan?'
+      ]
+    }
   },
-  id: {
-    title: 'Ada hal yang ingin dibicarakan?',
-    body: 'Ceritakan siapa yang ingin Anda kumpulkan dan hal apa yang ingin dibahas.',
-    action: 'Hubungi Kami'
+  {
+    link: 'https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html',
+    en: {
+      title: 'Leadership at Work',
+      questions: [
+        'Why do we keep missing our targets even when the team works hard?',
+        'How can I help my team work better together?',
+        'Why do decisions from meetings so often go nowhere?'
+      ]
+    },
+    id: {
+      title: 'Kepemimpinan di Tempat Kerja',
+      questions: [
+        'Mengapa target belum tercapai meski tim sudah bekerja keras?',
+        'Bagaimana membantu tim bekerja lebih kompak?',
+        'Mengapa keputusan rapat sering tidak ditindaklanjuti?'
+      ]
+    }
   }
-};
+];
 
-function renderContactBanners(language) {
-  const {title, body, action} = contactBanner[language] || contactBanner.en;
-  const fromFile = location.protocol === 'file:';
-  const contact = fromFile ? 'contact.html' : '/contact';
-  const image = previewBase + '/' + contactBanner.image;
-  document.querySelectorAll('[data-contact-banner]').forEach(banner => {
-    banner.innerHTML = `<div class="site-cta-copy"><h2>${title}</h2><p>${body}</p><a class="button button-cream" href="${contact}">${action}</a></div><img class="site-cta-art site-cta-art--cutout" src="${image}" alt="" loading="lazy" decoding="async">`;
+function renderQuestionCTA(language) {
+  const main = document.querySelector('main');
+  if (!main) return;
+
+  main.querySelectorAll('[data-contact-banner]').forEach(legacy => {
+    const wrapper = legacy.parentElement;
+    if (wrapper.matches('.corporate-cta, .collaborate-invitation') && wrapper.children.length === 1) {
+      wrapper.remove();
+    } else {
+      legacy.remove();
+    }
   });
+
+  let banner = main.querySelector('[data-home-questions]');
+  if (!banner) {
+    main.insertAdjacentHTML('beforeend', '<div id="home-contact" class="section-shell home-contact-shell"><section class="home-questions-cta" data-home-questions aria-labelledby="home-questions-title"></section></div>');
+    banner = main.querySelector('[data-home-questions]');
+  }
+
+  const isIndonesian = language === 'id';
+  const title = isIndonesian ? 'Apa yang sedang ingin Anda bicarakan?' : 'What would you like to talk about?';
+  const action = isIndonesian ? 'Hubungi Kami' : 'Contact Us';
+  const cards = homeQuestionGroups.map(({link, en, id}) => {
+    const {title, questions} = isIndonesian ? id : en;
+    const items = questions.map(question =>
+      '<li><a href="' + link + '">' + question + '</a></li>'
+    ).join('');
+    return '<div class="home-question-group"><h3>' + title + '</h3><ul>' + items + '</ul></div>';
+  }).join('');
+  banner.innerHTML = '<h2 id="home-questions-title">' + title + '</h2>' +
+    '<div class="home-question-grid">' + cards + '</div>' +
+    '<div class="home-question-action">' +
+    '<a class="button" href="https://wa.me/6287720666619">' + action + '</a></div>';
 }
 
 function translatePage(language) {
@@ -548,7 +601,7 @@ function translatePage(language) {
   renderLocalizedPage(language);
   const homeOffers = document.querySelector('[data-program-offers]');
   if (homeOffers) homeOffers.innerHTML = renderProgramOffers(language);
-  renderContactBanners(language);
+  renderQuestionCTA(language);
   usePublishedPhotos();
   enhancePageMotion();
   enhanceEditorialComposition();
@@ -574,16 +627,19 @@ const programOffers = [
   {
     kind: 'coaching', appearance: 'learning', title: 'Leadership Coaching', audience: 'Individuals & groups',
     description: 'Work through a leadership challenge and decide what to do next in individual or group coaching.',
+    homeDescription: "Navigate leadership challenges, career transitions, and important professional decisions through personalized individual or group coaching.",
     href: 'https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html'
   },
   {
     kind: 'workshops', appearance: 'families', title: 'Workshops & Learning Programs', audience: 'Parents, educators & teams',
     description: 'Build reading habits at home or make learning part of your team’s routine.',
+    homeDescription: "Empowering women to navigate career and life transitions, develop leadership capabilities, and grow personally and professionally through meaningful learning experiences.",
     href: 'programs-services.html#ways-to-work'
   },
   {
     kind: 'speaking', appearance: 'talks', title: 'Speaking & Sharing Sessions', audience: 'Events, communities & podcasts',
     description: 'Invite Santi to speak about leadership, parenting, reading, or lifelong learning.',
+    homeDescription: "Engage audiences across organizations, schools, and communities through insightful talks and facilitated discussions on leadership, women's development, parenting, and lifelong learning.",
     href: 'speaking-collaboration.html'
   }
 ];
@@ -596,9 +652,9 @@ function renderProgramOffers(language, showDetails = false) {
       ? `<button type="button" class="button program-card-cta" data-program-details="${offer.kind}" aria-haspopup="dialog" aria-describedby="${heading}">${label('Learn More')}</button>`
       : `<a class="button program-card-cta" href="${offer.href}" aria-describedby="${heading}">${label('Learn More')}</a>`;
     return `<article class="program-card program-card--${offer.appearance}">
-      <span class="program-kicker">${label(offer.audience)}</span>
+      ${showDetails ? `<span class="program-kicker">${label(offer.audience)}</span>` : ''}
       <h3 id="${heading}">${label(offer.title)}</h3>
-      <p>${label(offer.description)}</p>
+      <p>${!showDetails && language === 'en' ? offer.homeDescription : label(offer.description)}</p>
       ${action}
     </article>`;
   }).join('');
@@ -1017,13 +1073,13 @@ const footer = document.querySelector('.site-footer');
 if (footer) {
   const footerCopy = document.documentElement.lang === 'id'
     ? {
-        descriptor: 'Membaca, kepemimpinan, dan pembelajaran sepanjang hayat—untuk keluarga, pendidik, dan komunitas yang ingin terus bertumbuh.',
+        descriptor: 'Kepemimpinan di tempat kerja dan di rumah—untuk profesional, organisasi, sekolah, dan komunitas orang tua.',
         explore: 'Jelajahi', about: 'Tentang Santi Dharmaputra, PhD', programs: 'Program & Layanan', partnership: 'Kemitraan',
         connect: 'Terhubung', stories: 'Cerita & Referensi', articles: 'Artikel', collaborate: 'Kolaborasi', contact: 'Kontak',
         contactTitle: 'Kontak', copyright: '© 2026 Dr Santi’s Story. Hak cipta dilindungi.'
       }
     : {
-        descriptor: 'Reading, leadership & lifelong learning—for families, educators, and communities that want to keep growing.',
+        descriptor: 'Leadership at work and at home—for professionals, organisations, schools, and parent communities.',
         explore: 'Explore', about: 'About Santi Dharmaputra, PhD', programs: 'Programs & Services', partnership: 'Partnership',
         connect: 'Connect', stories: 'Stories & Resources', articles: 'Articles', collaborate: 'Collaborate', contact: 'Contact',
         contactTitle: 'Contact', copyright: '© 2026 Dr Santi’s Story. All rights reserved.'
