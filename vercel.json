@@ -284,6 +284,16 @@
       "source": "/leadership-at-work-preview.html",
       "destination": "/leadership-at-work",
       "permanent": true
+    },
+    {
+      "source": "/articles/leading-yourself-through-a-portable-career",
+      "destination": "/en/articles/leading-yourself-through-a-portable-career",
+      "permanent": true
+    },
+    {
+      "source": "/articles/memimpin-diri-sendiri-dalam-membangun-karier-yang-fleksibel",
+      "destination": "/id/articles/memimpin-diri-sendiri-dalam-membangun-karier-yang-fleksibel",
+      "permanent": true
     }
   ]
 }
