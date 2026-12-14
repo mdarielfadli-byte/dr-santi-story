@@ -294,6 +294,16 @@
       "source": "/articles/memimpin-diri-sendiri-dalam-membangun-karier-yang-fleksibel",
       "destination": "/id/articles/memimpin-diri-sendiri-dalam-membangun-karier-yang-fleksibel",
       "permanent": true
+    },
+    {
+      "source": "/articles/leadership-starts-when-young",
+      "destination": "/en/articles/leadership-starts-when-young",
+      "permanent": true
+    },
+    {
+      "source": "/articles/kepemimpinan-dimulai-sejak-usia-muda",
+      "destination": "/id/articles/kepemimpinan-dimulai-sejak-usia-muda",
+      "permanent": true
     }
   ]
 }

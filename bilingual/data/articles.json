@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "_id": "website.kepemimpinan-dimulai-sejak-usia-muda",
+      "slug": "kepemimpinan-dimulai-sejak-usia-muda",
+      "language": "id",
+      "translatedSlug": "leadership-starts-when-young",
+      "title": "Kepemimpinan Dimulai Sejak Usia Muda",
+      "category": "Membaca & belajar",
+      "summary": "Dari diskusi buku di SMA 6 Jakarta, Santi Dharmaputra melihat bagaimana kebiasaan membaca membantu siswa mengambil inisiatif dan mengajak teman-temannya ikut membaca.",
+      "imageAlt": "Santi Dharmaputra dengan sebuah buku",
+      "authorName": "Santi Dharmaputra, PhD",
+      "imageUrl": "/assets/dr-santi-reading.jpg",
+      "sourceUrl": "https://www.linkedin.com/posts/santi-dharmaputra-ba564690_dr-santis-story-at-sman-6-jakarta-activity-7538196113900859393-Q0M4",
+      "publishedAt": "2026-12-14T11:00:06.465Z"
+    },
+    {
+      "_id": "website.leadership-starts-when-young",
+      "slug": "leadership-starts-when-young",
+      "language": "en",
+      "translatedSlug": "kepemimpinan-dimulai-sejak-usia-muda",
+      "title": "Leadership Starts When Young",
+      "category": "Reading & learning",
+      "summary": "At a book discussion at SMA 6 Jakarta, Santi Dharmaputra saw how reading can help students take initiative and bring their friends along.",
+      "imageAlt": "Santi Dharmaputra with a book",
+      "authorName": "Santi Dharmaputra, PhD",
+      "imageUrl": "/assets/dr-santi-reading.jpg",
+      "sourceUrl": "https://www.linkedin.com/posts/santi-dharmaputra-ba564690_dr-santis-story-at-sman-6-jakarta-activity-7538196113900859393-Q0M4",
+      "publishedAt": "2026-12-14T11:00:06.465Z"
+    },
+    {
       "_id": "website.memimpin-diri-sendiri-dalam-membangun-karier-yang-fleksibel",
       "slug": "memimpin-diri-sendiri-dalam-membangun-karier-yang-fleksibel",
       "language": "id",
