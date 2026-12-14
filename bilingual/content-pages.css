@@ -122,3 +122,8 @@
 .article-share-links [data-share-service="linkedin"] { --share-color: #0a66c2; }
 .article-share-links [data-share-service="facebook"] { --share-color: #0866ff; }
 .article-share-links [data-share-service="whatsapp"] { --share-color: #087756; }
+
+.article-page .article-feature-image--portrait {
+  width: min(var(--article-reading-width), 371px);
+  aspect-ratio: 371 / 489;
+}
