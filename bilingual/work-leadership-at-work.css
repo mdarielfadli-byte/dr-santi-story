@@ -706,20 +706,16 @@
   .work-page .work-packages .preview-format-list>.work-package-card { min-height:0; }
 }
 
-/* Transparent portrait hero and a clearer two-package offer. */
-.work-page .campaign-hero-image.work-hero-cutout {
+/* Coaching photograph and package layout. */
+.work-page .campaign-hero-image.work-hero-photo {
   display:flex; width:min(100%,560px); min-width:0; flex-direction:column; align-self:end; align-items:center; justify-content:flex-end;
   margin:0 auto; padding:0; isolation:isolate;
 }
-.work-page .campaign-hero-image.work-hero-cutout::before {
-  content:""; position:absolute; z-index:-1; right:7%; bottom:10%; width:78%; aspect-ratio:1; border:1px solid rgba(217,249,120,.28);
-  border-radius:50%; background:radial-gradient(circle,rgba(38,119,94,.5),rgba(38,119,94,0) 70%);
+.work-page .campaign-hero-image.work-hero-photo img {
+  display:block; width:100%; height:auto; max-height:none; aspect-ratio:4/5; object-fit:cover; object-position:center 62%; border-radius:20px;
+  box-shadow:0 14px 34px rgba(23,76,62,.14);
 }
-.work-page .campaign-hero-image.work-hero-cutout img {
-  position:relative; z-index:1; width:100%; height:auto; max-height:560px; object-fit:contain; object-position:center bottom; border-radius:0;
-  filter:drop-shadow(0 22px 22px rgba(4,38,32,.2));
-}
-.work-page .campaign-hero-image.work-hero-cutout figcaption {
+.work-page .campaign-hero-image.work-hero-photo figcaption {
   position:relative; z-index:2; align-self:flex-start; max-width:none; margin:-58px 0 20px 20px; padding:12px 18px;
   border:1px solid rgba(23,76,62,.12); border-radius:12px; background:#fffdfa; color:#174c3e;
   font:600 15px/1.3 var(--sans); box-shadow:0 10px 24px rgba(4,38,32,.14);
@@ -801,11 +797,9 @@
 .work-page .campaign-footer { background:#e4d7c5; color:#174c3e; }
 .work-page .campaign-footer-logo img { filter:none; }
 .work-page .campaign-footer p { color:#45645c; }
-.work-page .campaign-hero-image.work-hero-cutout::before { border-color:rgba(178,154,131,.3); background:radial-gradient(circle,rgba(178,154,131,.18),rgba(178,154,131,0) 72%); }
 @media(max-width:760px) {
-  .work-page .campaign-hero-image.work-hero-cutout { width:min(100%,460px); }
-  .work-page .campaign-hero-image.work-hero-cutout img { max-height:none; }
-  .work-page .campaign-hero-image.work-hero-cutout figcaption { margin-top:-48px; margin-bottom:8px; }
+  .work-page .campaign-hero-image.work-hero-photo { width:min(100%,460px); }
+  .work-page .campaign-hero-image.work-hero-photo figcaption { margin-top:-48px; margin-bottom:8px; }
   .work-page .work-packages .preview-format-list { grid-template-columns:1fr; gap:14px; }
   .work-page .work-packages .preview-format-list>.work-package-card { min-height:0; padding:22px; }
 }
@@ -818,7 +812,6 @@
 .work-page .work-audience-section .topic-grid article { padding:22px 28px; }
 .work-page .work-audience-section .topic-grid article ul { margin-top:4px; }
 .work-page .campaign-hero .hero-line-art,
-.work-page .campaign-hero-image.work-hero-cutout::before { display:none !important; }
 .work-page .ecosystem-section::after,
 .work-page .campaign-intro::before,
 .work-page .campaign-intro::after,
