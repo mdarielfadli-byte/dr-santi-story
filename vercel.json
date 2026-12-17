@@ -118,12 +118,22 @@
           "value": "id"
         }
       ],
-      "destination": "/id/stories-resources/cartea",
+      "destination": "/id/stories-resources#event-archive",
       "permanent": false
     },
     {
       "source": "/stories-resources/cartea",
-      "destination": "/en/stories-resources/cartea",
+      "destination": "/en/stories-resources#event-archive",
+      "permanent": false
+    },
+    {
+      "source": "/en/stories-resources/cartea",
+      "destination": "/en/stories-resources#event-archive",
+      "permanent": false
+    },
+    {
+      "source": "/id/stories-resources/cartea",
+      "destination": "/id/stories-resources#event-archive",
       "permanent": false
     },
     {
@@ -220,13 +230,23 @@
           "value": "id"
         }
       ],
-      "destination": "/id/corporate",
-      "permanent": false
+      "destination": "/id/programs-services",
+      "permanent": true
     },
     {
       "source": "/corporate",
-      "destination": "/en/corporate",
-      "permanent": false
+      "destination": "/en/programs-services",
+      "permanent": true
+    },
+    {
+      "source": "/en/corporate",
+      "destination": "/en/programs-services",
+      "permanent": true
+    },
+    {
+      "source": "/id/corporate",
+      "destination": "/id/programs-services",
+      "permanent": true
     },
     {
       "source": "/leadership-in-the-home",

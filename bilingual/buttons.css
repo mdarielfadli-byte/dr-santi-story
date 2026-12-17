@@ -19,6 +19,11 @@
   white-space: normal;
 }
 
+/* Keep the homepage CTA dimensions when buttons sit in taller grid or flex rows. */
+body:not(:has(.campaign-hero, .leadership-hero)) main .button:is(.button-primary, .button-secondary) {
+  block-size: fit-content;
+}
+
 .button-primary,
 .site-header .nav-cta {
   --cta-bg: #1c7965;

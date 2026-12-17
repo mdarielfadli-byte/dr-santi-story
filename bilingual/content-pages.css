@@ -105,8 +105,8 @@
 .article-body .article-share-links a {
   display: inline-grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-color: currentColor;
   background-color: #fff;

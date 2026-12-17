@@ -401,8 +401,8 @@ function renderLocalizedPage(language) {
     const grid = document.querySelector('.resource-grid');
     if (!grid) return;
     const copy = language === 'id'
-      ? { eyebrow: 'Arsip acara', title: 'Ruang yang pernah kita bagi bersama.', intro: 'Dokumentasi percakapan, buku, dan pertemuan yang telah berlangsung.', eventOne: 'Cartea', eventOneMeta: 'Juni 2026 · Reading Culture Between Generations', eventTwo: 'Fantasia', eventTwoMeta: '12 September 2026 · Parenting session', action: 'Baca selengkapnya', fantasiaAction: 'Baca selengkapnya' }
-      : { eyebrow: 'Event archive', title: 'Rooms we have shared together.', intro: 'A record of conversations, books, and gatherings that have taken place.', eventOne: 'Cartea', eventOneMeta: 'June 2026 · Reading Culture Between Generations', eventTwo: 'Fantasia', eventTwoMeta: '12 September 2026 · Parenting session', action: 'Read more', fantasiaAction: 'Read more' };
+      ? { eyebrow: 'Arsip acara', title: 'Ruang yang pernah kita bagi bersama.', intro: 'Dokumentasi percakapan, buku, dan pertemuan yang telah berlangsung.', eventTwo: 'Fantasia', eventTwoMeta: '12 September 2026 · Parenting session', fantasiaAction: 'Baca selengkapnya' }
+      : { eyebrow: 'Event archive', title: 'Rooms we have shared together.', intro: 'A record of conversations, books, and gatherings that have taken place.', eventTwo: 'Fantasia', eventTwoMeta: '12 September 2026 · Parenting session', fantasiaAction: 'Read more' };
     let archive = document.querySelector('#event-archive');
     if (!archive) {
       archive = document.createElement('section');
@@ -410,7 +410,7 @@ function renderLocalizedPage(language) {
       archive.className = 'section-shell event-archive';
       grid.insertAdjacentElement('afterend', archive);
     }
-    archive.innerHTML = `<div class="event-archive-heading"><div><p class="eyebrow">${copy.eyebrow}</p><h2>${copy.title}</h2></div><p>${copy.intro}</p></div><div class="event-archive-grid"><article><img src="https://raw.githubusercontent.com/mdarielfadli-byte/dr-santi-story/main/assets/cartea/cartea-hero.webp" alt="${language === 'id' ? 'Dokumentasi acara Cartea' : 'Cartea event documentation'}"><div><p>${copy.eventOneMeta}</p><h3>${copy.eventOne}</h3><a class="text-link" href="/stories-resources/cartea">${copy.action} <span>→</span></a></div></article><article><img src="/assets/fantasia/fantasia-session-hero.png" alt="${language === 'id' ? 'Dokumentasi sesi Fantasia bersama Santi Dharmaputra, PhD' : 'Fantasia session with Santi Dharmaputra, PhD'}"><div><p>${copy.eventTwoMeta}</p><h3>${copy.eventTwo}</h3><a class="text-link" href="/fantasia-event">${copy.fantasiaAction} <span>→</span></a></div></article></div>`;
+    archive.innerHTML = `<div class="event-archive-heading"><div><p class="eyebrow">${copy.eyebrow}</p><h2>${copy.title}</h2></div><p>${copy.intro}</p></div><div class="event-archive-grid"><article><img src="/assets/fantasia/fantasia-session-hero.png" alt="${language === 'id' ? 'Dokumentasi sesi Fantasia bersama Santi Dharmaputra, PhD' : 'Fantasia session with Santi Dharmaputra, PhD'}"><div><p>${copy.eventTwoMeta}</p><h3>${copy.eventTwo}</h3><a class="text-link" href="/fantasia-event">${copy.fantasiaAction} <span>→</span></a></div></article></div>`;
     return;
   }
   if (isPage('collaborate')) {
