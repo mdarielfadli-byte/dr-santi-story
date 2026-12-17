@@ -824,3 +824,10 @@
 .work-page .campaign-form-section::before,
 .work-page .campaign-form-section::after,
 .work-page .campaign-footer::before { content:none !important; display:none !important; }
+
+.work-page .work-session-process { padding-block: clamp(40px, 7vw, 100px); }
+.work-session-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; padding: 0; margin: 26px 0 0; list-style: none; }
+.work-session-steps li { padding: clamp(18px, 3vw, 30px); border: 1px solid #d9e3d9; border-radius: 20px; background: #fffdfa; }
+.work-session-steps h3 { margin: 0 0 8px; color: #174c3e; font-size: 1.125rem; }
+.work-session-steps p { margin: 0; color: #45645c; }
+.work-page .work-reserve .campaign-form-layout > div > p:not(.eyebrow) { color: #45645c; }

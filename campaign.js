@@ -72,12 +72,19 @@ if (campaignForm) {
       return;
     }
 
+    const thankYou = campaignForm.dataset.thankYou;
     const button = campaignForm.querySelector('button[type="submit"]');
     button.disabled = true;
+    if (thankYou && !['www.drsantistory.com', 'drsantistory.com'].includes(window.location.hostname)) {
+      window.location.assign(thankYou + '?preview=1');
+      return;
+    }
+
     response.textContent = 'Mengirim permintaan Anda…';
     try {
       const payload = Object.fromEntries(new FormData(campaignForm).entries());
       payload.consent = campaignForm.elements.consent.checked;
+      if (thankYou) payload.organization = payload.organization.trim() || 'Perorangan';
       const result = await fetch('/api/inquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -94,9 +101,9 @@ if (campaignForm) {
         button.disabled = false;
         return;
       }
-      const thankYouPath = window.location.protocol === 'file:'
+      const thankYouPath = thankYou || (window.location.protocol === 'file:'
         ? 'campaign-thank-you.html'
-        : '/parenting-reading/thanks';
+        : '/parenting-reading/thanks');
       window.location.assign(thankYouPath);
     } catch (error) {
       response.textContent = error.message || 'Permintaan belum dapat dikirim. Silakan coba lagi.';
