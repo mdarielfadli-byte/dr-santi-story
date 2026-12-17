@@ -526,17 +526,17 @@ const homeQuestionGroups = [
     en: {
       title: 'Leadership at Work',
       questions: [
-        'Why do we keep missing our targets even when the team works hard?',
-        'How can I help my team work better together?',
-        'Why do decisions from meetings so often go nowhere?'
+        'How can I lead my team with more confidence and authority?',
+        'How do I navigate a promotion, career transition, or return to work?',
+        'How can I set boundaries and speak up without losing my own leadership style?'
       ]
     },
     id: {
       title: 'Kepemimpinan di Tempat Kerja',
       questions: [
-        'Mengapa target belum tercapai meski tim sudah bekerja keras?',
-        'Bagaimana membantu tim bekerja lebih kompak?',
-        'Mengapa keputusan rapat sering tidak ditindaklanjuti?'
+        'Bagaimana saya bisa memimpin tim dengan lebih percaya diri dan berwibawa?',
+        'Bagaimana saya menyikapi promosi, perubahan karier, atau kembali bekerja setelah jeda?',
+        'Bagaimana saya bisa menetapkan batasan dan berani menyampaikan pendapat sambil tetap memimpin dengan gaya saya sendiri?'
       ]
     }
   }
