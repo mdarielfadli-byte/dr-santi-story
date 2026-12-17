@@ -1,6 +1,34 @@
 {
   "articles": [
     {
+      "_id": "website.mengapa-manajer-baru-membutuhkan-lebih-dari-sekadar-promosi",
+      "slug": "mengapa-manajer-baru-membutuhkan-lebih-dari-sekadar-promosi",
+      "language": "id",
+      "translatedSlug": "why-first-time-managers-need-more-than-a-promotion",
+      "title": "Mengapa Manajer Baru Membutuhkan Lebih dari Sekadar Promosi",
+      "category": "Kepemimpinan di tempat kerja",
+      "summary": "Lewat kisah seorang konsultan yang baru dipromosikan, Santi Dharmaputra membahas dukungan yang dibutuhkan manajer saat pertama kali memimpin tim.",
+      "imageAlt": "Santi Dharmaputra berbincang dalam sebuah sesi coaching",
+      "authorName": "Santi Dharmaputra, PhD",
+      "imageUrl": "/assets/articles/linkedin-featured/first-time-managers.jpg",
+      "sourceUrl": "https://id.linkedin.com/pulse/why-first-time-managers-need-more-than-promotion-santi-dharmaputra-elx1c",
+      "publishedAt": "2026-12-17T11:15:41.000Z"
+    },
+    {
+      "_id": "website.why-first-time-managers-need-more-than-a-promotion",
+      "slug": "why-first-time-managers-need-more-than-a-promotion",
+      "language": "en",
+      "translatedSlug": "mengapa-manajer-baru-membutuhkan-lebih-dari-sekadar-promosi",
+      "title": "Why First-Time Managers Need More Than a Promotion",
+      "category": "Leadership at work",
+      "summary": "Using the story of a newly promoted consultant, Santi Dharmaputra explores why first-time managers need support as they learn to lead.",
+      "imageAlt": "Santi Dharmaputra in conversation during a coaching session",
+      "authorName": "Santi Dharmaputra, PhD",
+      "imageUrl": "/assets/articles/linkedin-featured/first-time-managers.jpg",
+      "sourceUrl": "https://id.linkedin.com/pulse/why-first-time-managers-need-more-than-promotion-santi-dharmaputra-elx1c",
+      "publishedAt": "2026-12-17T11:15:41.000Z"
+    },
+    {
       "_id": "website.kepemimpinan-dimulai-sejak-usia-muda",
       "slug": "kepemimpinan-dimulai-sejak-usia-muda",
       "language": "id",

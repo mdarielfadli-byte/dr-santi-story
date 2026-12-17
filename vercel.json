@@ -304,6 +304,16 @@
       "source": "/articles/kepemimpinan-dimulai-sejak-usia-muda",
       "destination": "/id/articles/kepemimpinan-dimulai-sejak-usia-muda",
       "permanent": true
+    },
+    {
+      "source": "/articles/why-first-time-managers-need-more-than-a-promotion",
+      "destination": "/en/articles/why-first-time-managers-need-more-than-a-promotion",
+      "permanent": true
+    },
+    {
+      "source": "/articles/mengapa-manajer-baru-membutuhkan-lebih-dari-sekadar-promosi",
+      "destination": "/id/articles/mengapa-manajer-baru-membutuhkan-lebih-dari-sekadar-promosi",
+      "permanent": true
     }
   ]
 }
