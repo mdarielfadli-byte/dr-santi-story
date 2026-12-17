@@ -64,7 +64,7 @@ if (nav) {
   leadershipMenu.innerHTML = `
     <summary>Leadership</summary>
     <div class="nav-leadership-links">
-      <a href="/leadership-in-the-home">Leadership in the Home</a>
+      <a href="/parenting-reading">Leadership in the Home</a>
       <a href="https://mdarielfadli-byte.github.io/dr-santi-story/leadership-at-work-preview.html">Leadership at Work</a>
     </div>`;
   leadershipMenu.querySelectorAll('a').forEach(link => {

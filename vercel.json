@@ -250,20 +250,18 @@
     },
     {
       "source": "/leadership-in-the-home",
-      "has": [
-        {
-          "type": "query",
-          "key": "lang",
-          "value": "id"
-        }
-      ],
-      "destination": "/id/leadership-in-the-home",
-      "permanent": false
+      "destination": "/parenting-reading",
+      "permanent": true
     },
     {
-      "source": "/leadership-in-the-home",
-      "destination": "/en/leadership-in-the-home",
-      "permanent": false
+      "source": "/en/leadership-in-the-home",
+      "destination": "/parenting-reading",
+      "permanent": true
+    },
+    {
+      "source": "/id/leadership-in-the-home",
+      "destination": "/parenting-reading",
+      "permanent": true
     },
     {
       "source": "/articles",

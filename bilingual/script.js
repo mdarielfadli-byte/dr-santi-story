@@ -90,7 +90,7 @@ if (nav) {
   leadershipMenu.innerHTML = `
     <summary>Leadership</summary>
     <div class="nav-leadership-links">
-      <a href="/leadership-in-the-home">Leadership in the Home</a>
+      <a href="/parenting-reading">Leadership in the Home</a>
       <a href="/leadership-at-work">Leadership at Work</a>
     </div>`;
   leadershipMenu.querySelectorAll('a').forEach(link => {
@@ -503,7 +503,7 @@ function updateLanguageControl(language) {
 
 const homeQuestionGroups = [
   {
-    link: 'https://mdarielfadli-byte.github.io/dr-santi-story/parenting-reading-preview.html',
+    link: '/parenting-reading',
     en: {
       title: 'Leadership in the Home',
       questions: [
@@ -625,19 +625,19 @@ function usePublishedPhotos() {
 
 const programOffers = [
   {
-    kind: 'coaching', appearance: 'learning', title: 'Leadership Coaching', audience: 'Individuals & groups',
+    kind: 'coaching', appearance: 'learning', title: 'Leadership Coaching',
     description: 'Work through a leadership challenge and decide what to do next in individual or group coaching.',
     homeDescription: "Navigate leadership challenges, career transitions, and important professional decisions through personalized individual or group coaching.",
     href: '/leadership-at-work'
   },
   {
-    kind: 'workshops', appearance: 'families', title: 'Workshops & Learning Programs', audience: 'Parents, educators & teams',
+    kind: 'workshops', appearance: 'families', title: 'Workshops & Learning Programs',
     description: 'Build reading habits at home or make learning part of your team’s routine.',
     homeDescription: "Empowering women to navigate career and life transitions, develop leadership capabilities, and grow personally and professionally through meaningful learning experiences.",
     href: 'programs-services.html#ways-to-work'
   },
   {
-    kind: 'speaking', appearance: 'talks', title: 'Speaking & Sharing Sessions', audience: 'Events, communities & podcasts',
+    kind: 'speaking', appearance: 'talks', title: 'Speaking & Sharing Sessions',
     description: 'Invite Santi to speak about leadership, parenting, reading, or lifelong learning.',
     homeDescription: "Engage audiences across organizations, schools, and communities through insightful talks and facilitated discussions on leadership, women's development, parenting, and lifelong learning.",
     href: 'speaking-collaboration.html'
@@ -652,9 +652,8 @@ function renderProgramOffers(language, showDetails = false) {
       ? `<button type="button" class="button program-card-cta button-secondary" data-program-details="${offer.kind}" aria-haspopup="dialog" aria-describedby="${heading}">${label('Learn More')}</button>`
       : `<a class="button program-card-cta button-secondary" href="${offer.href}" aria-describedby="${heading}">${label('Learn More')}</a>`;
     return `<article class="program-card program-card--${offer.appearance}">
-      ${showDetails ? `<span class="program-kicker">${label(offer.audience)}</span>` : ''}
       <h3 id="${heading}">${label(offer.title)}</h3>
-      <p>${!showDetails && language === 'en' ? offer.homeDescription : label(offer.description)}</p>
+      <p>${language === 'en' ? offer.homeDescription : label(offer.description)}</p>
       ${action}
     </article>`;
   }).join('');

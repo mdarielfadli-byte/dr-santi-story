@@ -447,7 +447,13 @@ main .credentials p { margin: 0; }
 }
 .stories-instagram-heading .stories-instagram-profile:hover { background: #802067; color: #fff; }
 .stories-instagram-heading .stories-instagram-profile:focus-visible { outline: 2px solid #802067; outline-offset: 3px; }
-main .editorial-copy > p,
+main .editorial-copy > p {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+}
+
 .resource-grid.article-card-grid .article-card-summary { text-align: justify; hyphens: auto; }
 @media (max-width: 760px) {
   .page-banner.stories-hero { grid-template-columns: minmax(0, 1fr); }

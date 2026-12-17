@@ -1,7 +1,7 @@
 const {mergeWebsiteArticles} = require('../content/website-articles');
 const apiVersion = '2025-02-19';
 const siteUrl = 'https://www.drsantistory.com';
-const staticPaths = ['/', '/about', '/programs-services', '/speaking-collaboration', '/stories-resources', '/articles', '/fantasia', '/fantasia-event', '/partnership', '/collaborate', '/contact'];
+const staticPaths = ['/', '/about', '/programs-services', '/speaking-collaboration', '/stories-resources', '/articles', '/fantasia', '/fantasia-event', '/parenting-reading', '/partnership', '/collaborate', '/contact'];
 const escapeXml = value => String(value).replace(/[<>&'\"]/g, character => ({'<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'}[character]));
 
 module.exports = async (_request, response) => {
