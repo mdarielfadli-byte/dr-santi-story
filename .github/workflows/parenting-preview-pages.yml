@@ -33,6 +33,12 @@ jobs:
           ref: 95dda4faded2b0fe9211c2a5e97e829fb6866731
           path: _pr-6-source
           persist-credentials: false
+      - name: Check out the work coaching preview
+        uses: actions/checkout@v4
+        with:
+          ref: 3bd974ed3bc6886077edae2f9901c34795fb4f91
+          path: _work-coaching-source
+          persist-credentials: false
       - name: Prepare static preview
         run: |
           mkdir -p _site
@@ -68,6 +74,36 @@ jobs:
                   text = text.replace("    submitButton.disabled = true;\n    response.textContent = 'Sending your inquiry…';", "    response.textContent = 'The inquiry form is available on the live website.';\n    return;")
               item.write_text(text, encoding='utf-8')
           (preview / 'index.html').write_text('<!doctype html><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=en/"><a href="en/">Open PR #6 preview</a>', encoding='utf-8')
+          PY
+      - name: Prepare the work coaching landing page preview
+        run: |
+          preview=_site/work-coaching-preview
+          source=_work-coaching-source
+          mkdir -p "$preview"/{thanks,bilingual,assets/fantasia}
+          cp "$source"/{campaign.css,campaign-refinements.css,campaign.js,styles.css} "$preview/"
+          cp "$source"/bilingual/{work-styles.css,work-campaign-refinements.css,work-leadership-at-work.css,buttons.css} "$preview/bilingual/"
+          cp "$source"/assets/{home-coaching-session.webp,logo-navbar.png,logo-footer.png} "$preview/assets/"
+          cp "$source/assets/fantasia/fantasia-speaker-portrait.jpg" "$preview/assets/fantasia/"
+          cp "$source/leadership-at-work.html" "$preview/index.html"
+          cp "$source/leadership-at-work/thanks.html" "$preview/thanks/index.html"
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('_site/work-coaching-preview')
+          host = 'https://www.drsantistory.com'
+          prefix = '/dr-santi-story/work-coaching-preview/'
+          for file in [root / 'index.html', root / 'thanks/index.html']:
+              html = file.read_text(encoding='utf-8')
+              for name in ['assets/', 'bilingual/', 'styles.css', 'campaign.css', 'campaign-refinements.css', 'campaign.js']:
+                  html = html.replace('="/' + name, '="' + prefix + name)
+              html = html.replace('href="/id/articles/', f'href="{host}/id/articles/').replace('href="/"', f'href="{host}/"')
+              html = html.replace('data-thank-you="/leadership-at-work/thanks"', f'data-thank-you="{prefix}thanks/"')
+              html = html.replace('href="/leadership-at-work"', f'href="{prefix}"')
+              if file.parent == root:
+                  html = html.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">', 1)
+                  html = html.replace('<h2>Bicarakan kebutuhan coaching Anda</h2>', '<h2>Bicarakan kebutuhan coaching Anda</h2><p><strong>Preview formulir.</strong> Data uji tidak dikirim.</p>')
+              else:
+                  html = html.replace('Pesan Anda sudah kami terima', 'Simulasi konfirmasi formulir')
+              file.write_text(html, encoding='utf-8')
           PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
