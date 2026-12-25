@@ -120,7 +120,7 @@ jobs:
           cp "$source"/campaign.css "$preview/"
           cp "$source"/bilingual/{work-styles.css,work-campaign-refinements.css,work-leadership-at-work.css,buttons.css} "$preview/bilingual/"
           cp "$source"/assets/{logo-navbar.png,home-coaching-session.webp,leadership-work-coaching-original.webp,work-coaching-group-illustration.webp,home-portrait-red.webp,drsantistory.webp} "$preview/assets/"
-          sed -i -e 's|="../assets/|="./assets/|g' +            -e 's|="../bilingual/|="./bilingual/|g' +            -e 's|="../campaign.css"|="./campaign.css"|g' "$preview"/*.html
+          sed -i -e 's|="../assets/|="./assets/|g' -e 's|="../bilingual/|="./bilingual/|g' -e 's|="../campaign.css"|="./campaign.css"|g' "$preview"/*.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
