@@ -1,6 +1,14 @@
 /* Additions to the shared Leadership at Work layout. */
 .coaching-preview .preview-situations {
   padding-block: clamp(42px, 7vw, 90px);
+  background: #e6eee9;
+}
+
+.coaching-preview .work-header > .button {
+  flex-shrink: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
 }
 
 .coaching-preview .work-intro .work-intro-emphasis {
@@ -26,8 +34,8 @@
 .coaching-preview .preview-teaser .work-package-contact {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
+  text-align: center;
   width: auto;
   max-width: none;
   margin: 0;
@@ -35,11 +43,13 @@
 
 .coaching-preview .preview-teaser h2 {
   margin: 0 0 8px;
+  color: inherit;
   font: 600 clamp(25px, 3.5vw, 39px)/1.12 var(--serif);
 }
 
 .coaching-preview .preview-teaser .work-package-contact p {
   max-width: 65ch;
+  margin-inline: auto;
 }
 
 .coaching-preview .preview-form-note,
@@ -52,18 +62,41 @@
   display: none;
 }
 
-.coaching-preview .preview-testimonials summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: #174c3e;
+.coaching-preview .work-session-process {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 34px);
 }
 
-.coaching-preview .preview-testimonials details > p {
-  margin: 10px 0 0;
+.coaching-preview .work-session-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  list-style: none;
 }
 
-.coaching-preview .preview-testimonials details[open] summary {
-  margin-bottom: 32px;
+.coaching-preview .work-session-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #cbded1;
+  border-radius: 16px;
+  background: #fffdfa;
+}
+
+.coaching-preview .work-session-steps li::before {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #174c3e;
+  color: #fffdfa;
+  font-size: 1rem;
+}
+
+.coaching-preview .work-testimonials-heading:last-child {
+  margin-bottom: 0;
 }
 
 .coaching-preview .preview-single-programme {
@@ -74,10 +107,6 @@
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
-}
-
-.coaching-preview .preview-process-lead {
-  margin: 12px 0 0;
 }
 
 .coaching-preview .preview-coach-video {
@@ -99,8 +128,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .coaching-preview .preview-teaser .work-package-contact {
-    flex-direction: column;
-    align-items: flex-start;
+  .coaching-preview .work-session-steps {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
