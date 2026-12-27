@@ -1,4 +1,12 @@
 /* Additions to the shared Leadership at Work layout. */
+.coaching-preview .campaign-hero .hero-copy--source .work-hero-eyebrow {
+  margin-block-end: clamp(20px, 2.4vw, 28px);
+}
+
+.coaching-preview .campaign-hero .work-hero-title + .work-hero-description {
+  margin-block-start: clamp(18px, 2.3vw, 28px);
+}
+
 .coaching-preview .preview-situations {
   padding-block: clamp(42px, 7vw, 90px);
   background: #e6eee9;
